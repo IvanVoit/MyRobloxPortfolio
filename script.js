@@ -2,7 +2,7 @@
    IvanVoit Studio | Portfolio
    ---------------------------------------------------------
    1. CONFIG  -> lo que normalmente querrás cambiar
-   2. TEXTOS  -> español e inglés
+   2. TEXTOS  -> inglés y español
    3. Código de la web
    ========================================================= */
 
@@ -11,41 +11,53 @@ const CONFIG = {
   robloxUserId: 3092750017,
   groupId: 390316852,
 
+  // Idioma con el que se abre la web: 'en' (inglés) o 'es' (español)
+  defaultLanguage: 'en',
+
   // Día en que empezaste a crear juegos. Los meses de experiencia se cuentan solos.
   startDate: '2026-06-01',
 
-  // Tus enlaces. Cambia los '#' por tus enlaces reales.
   links: {
-    discord: '#', // p. ej. 'https://discord.gg/tuinvitacion'
-    tiktok: '#', // p. ej. 'https://www.tiktok.com/@tuusuario'
-    youtube: '#', // p. ej. 'https://www.youtube.com/@tucanal'
+    discord: 'https://discord.com/users/596993484490014741', // tu perfil (mensajes)
+    discordServer: 'https://discord.gg/qrX8XD2XBx', // servidor de IvanVoit Studio
+    tiktok: 'https://www.tiktok.com/@ivanvoit.studio',
+    youtube: 'https://www.youtube.com/@IvanVoitStudio',
     roblox: 'https://www.roblox.com/users/3092750017/profile',
-    community: 'https://www.roblox.com/communities/390316852/IvanVoit-Studio',
+    community: 'https://www.roblox.com/communities/390316852/IvanVoit-Studio#!/about',
   },
 
-  // Imágenes propias (opcionales). Si existen en la carpeta Images, se usan
-  // cuando no se puede cargar la imagen de Roblox.
+  // Imágenes propias (opcionales). Se usan si no se puede cargar la imagen de Roblox.
   images: {
     logo: 'Images/logo.png',
     avatar: 'Images/avatar.png',
   },
 
-  // Juegos que aparecen en "Mis juegos", en este orden.
-  // Las visitas, likes, fotos e iconos se leen solos de Roblox.
-  // Si quieres usar tus propias miniaturas, pon por ejemplo:
-  //   thumbnails: ['Images/arrows-1.png', 'Images/arrows-2.png']
+  // Juegos que aparecen en "My games", en este orden.
+  // El nombre, las visitas, likes, capturas e iconos se leen solos de Roblox
+  // (si cambias el nombre del juego en Roblox, aquí cambia solo).
+  // 'name' solo se usa si no se pueden leer los datos de Roblox.
+  // Para usar tus propias capturas: thumbnails: ['Images/geodes-1.png', 'Images/geodes-2.png']
+  // 'extra' son datos que Roblox no publica (los sacas del Creator Hub y los cambias a mano).
   games: [
     {
       universeId: 10778595938,
       placeId: 122346808725339,
-      name: 'Shoot Arrows For Pets',
-      link: 'https://www.roblox.com/games/122346808725339',
+      name: 'Shoot Geodes For Animals',
+      link: 'https://www.roblox.com/games/122346808725339/Shoot-Geodes-For-Animals',
       thumbnails: [],
-      badge: { es: 'Mi juego estrella', en: 'My flagship game' },
+      badge: { en: 'My flagship game', es: 'Mi juego estrella' },
       description: {
-        es: 'Dispara flechas lo más lejos que puedas, rompe geodas y consigue mascotas que generan dinero por ti. Con ese dinero compras flechas más potentes, entrenas tu puntería y desbloqueas nuevos biomas. Es el juego en el que más he trabajado y el que más ha gustado a los jugadores.',
-        en: 'Shoot arrows as far as you can, crack open geodes and collect pets that earn cash for you. Spend it on stronger arrows, train your aim and unlock new biomes. It is the game I have put the most work into, and the one players have liked the most.',
+        en: 'Shoot arrows at geodes, crack them open and collect animals that earn cash for you. Spend it on stronger arrows, train your aim and unlock new biomes. It is the game I have put the most work into and the one players like most: on average, people play it for over an hour.',
+        es: 'Dispara flechas a las geodas, rómpelas y consigue animales que generan dinero por ti. Con ese dinero compras flechas más potentes, entrenas tu puntería y desbloqueas nuevos biomas. Es el juego en el que más he trabajado y el que más gusta: de media, la gente juega más de una hora.',
       },
+      extra: [
+        {
+          label: { en: 'Average playtime', es: 'Tiempo medio de juego' },
+          value: '77 min',
+          note: { en: '7-day average, Creator Hub, Dec 2026', es: 'Media de 7 días, Creator Hub, dic. 2026' },
+          onCard: true,
+        },
+      ],
     },
     {
       universeId: 10777723974,
@@ -55,9 +67,10 @@ const CONFIG = {
       thumbnails: [],
       badge: null,
       description: {
-        es: 'Un tycoon con estética synthwave: construye tu propio estudio de neón, compra mejoras, conduce coches, pilla los eventos de dinero aleatorios y haz rebirth para multiplicar lo que ganas. Tiene guardado automático y viene más contenido, como un ático y un helipuerto.',
         en: 'A synthwave tycoon: build your own neon studio, buy upgrades, drive cars, grab random cash drops and rebirth to multiply your earnings. It has auto-save, and more is on the way, like a penthouse and a helipad.',
+        es: 'Un tycoon con estética synthwave: construye tu propio estudio de neón, compra mejoras, conduce coches, pilla los eventos de dinero aleatorios y haz rebirth para multiplicar lo que ganas. Tiene guardado automático y viene más contenido, como un ático y un helipuerto.',
       },
+      extra: [],
     },
   ],
 
@@ -73,7 +86,7 @@ const CONFIG = {
 /* Copia de los datos de Roblox del 8/12/2026. Se usa solo si no se puede
    leer data/stats.json (por ejemplo, al abrir index.html con doble clic). */
 const FALLBACK_STATS = {
-  updatedAt: '2026-12-08T16:40:00.000Z',
+  updatedAt: '2026-12-08T17:15:00.000Z',
   user: {
     displayName: 'IvanVoit',
     followers: 15,
@@ -84,11 +97,12 @@ const FALLBACK_STATS = {
     members: 22,
     icon: 'https://tr.rbxcdn.com/180DAY-e2a745f9982c985408a2a666664eaf6a/420/420/Image/Png/noFilter',
   },
-  totals: { games: 2, visits: 427 },
+  totals: { games: 2, visits: 428 },
   games: [
     {
-      universeId: 10778595938, genre: 'Incremental Simulator', visits: 400, favorites: 4, maxPlayers: 4,
-      upVotes: 5, downVotes: 1, created: '2026-11-23T02:14:51.129Z', updated: '2026-12-06T22:32:30.540Z',
+      universeId: 10778595938, name: '[🎄] Shoot Geodes For Animals', genre: 'Incremental Simulator', visits: 401,
+      favorites: 4, maxPlayers: 4, upVotes: 5, downVotes: 1,
+      created: '2026-11-23T02:14:51.129Z', updated: '2026-12-06T22:32:30.540Z',
       icon: 'https://tr.rbxcdn.com/180DAY-d1181d21c00c540b34a6a089296c0a83/512/512/Image/Png/noFilter',
       thumbnails: [
         'https://tr.rbxcdn.com/180DAY-5599042d836d1f90c136af7a0a85e63f/768/432/Image/Png/noFilter',
@@ -97,8 +111,9 @@ const FALLBACK_STATS = {
       ],
     },
     {
-      universeId: 10777723974, genre: 'Tycoon', visits: 27, favorites: 1, maxPlayers: 6,
-      upVotes: 2, downVotes: 0, created: '2026-11-19T00:28:55.993Z', updated: '2026-12-04T00:22:58.500Z',
+      universeId: 10777723974, name: 'Vice Studio Tycoon', genre: 'Tycoon', visits: 27,
+      favorites: 1, maxPlayers: 6, upVotes: 2, downVotes: 0,
+      created: '2026-11-19T00:28:55.993Z', updated: '2026-12-04T00:22:58.500Z',
       icon: 'https://tr.rbxcdn.com/180DAY-3105a2cb53f99d4c278b377ea0bb1410/512/512/Image/Png/noFilter',
       thumbnails: ['https://tr.rbxcdn.com/180DAY-8c53e5ca69471a659cada21c77c2c631/768/432/Image/Png/noFilter'],
     },
@@ -107,84 +122,6 @@ const FALLBACK_STATS = {
 
 /* ===================== 2. TEXTOS ===================== */
 const I18N = {
-  es: {
-    skip: 'Saltar al contenido',
-    'nav.about': 'Sobre mí',
-    'nav.games': 'Juegos',
-    'nav.services': 'Servicios',
-    'nav.contact': 'Contacto',
-    'nav.community': 'Comunidad',
-    'nav.menu': 'Abrir menú',
-    socials: 'Redes sociales',
-    'hero.status': 'Disponible para encargos',
-    'hero.hello': 'Hola, soy Iván',
-    'hero.lead': 'Creo juegos de Roblox con buenas mecánicas, animaciones y modelos, pensados para que la gente se lo pase bien y quiera volver. Fundador de IvanVoit Studio.',
-    'hero.ctaGames': 'Ver mis juegos',
-    'hero.ctaServices': 'Encargar un mapa',
-    'hero.hint': 'Mueve el ratón por la baseplate y haz clic',
-    'card.followers': 'Seguidores',
-    'card.friends': 'Amigos',
-    'card.profile': 'Ver perfil de Roblox',
-    'card.avatarAlt': 'Avatar de Roblox de IvanVoit',
-    'stats.title': 'IvanVoit Studio en números',
-    'stats.month': 'Mes de experiencia',
-    'stats.months': 'Meses de experiencia',
-    'stats.year': 'Año de experiencia',
-    'stats.years': 'Años de experiencia',
-    'stats.games': 'Juegos publicados',
-    'stats.visits': 'Visitas totales',
-    'stats.members': 'Miembros en IvanVoit Studio',
-    'stats.live': 'Datos reales de Roblox, actualizados {ago}',
-    'stats.snapshot': 'Datos de Roblox del {date}',
-    'about.title': 'Juegos que dan ganas de volver',
-    'about.p1': 'Soy Iván. Llevaba tiempo queriendo crear juegos en Roblox; lo intenté una vez y no terminó de convencerme. Con Claude encontré la forma de convertir mis ideas en juegos de verdad, así que fundé IvanVoit Studio y me puse a ello.',
-    'about.p2': 'Quiero hacer juegos con buenas mecánicas, animaciones cuidadas y modelos propios, que enganchen. Nada de juegos hechos solo para sacar Robux: tienen sus game passes, pero lo primero es que la gente disfrute y que se forme una comunidad alrededor.',
-    'about.p3': 'Estoy empezando y me está yendo bien. Si necesitas un mapa para tu juego o quieres colaborar conmigo, escríbeme.',
-    'about.f.name': 'Nombre',
-    'about.f.alias': 'Alias',
-    'about.f.roblox': 'En Roblox',
-    'about.f.since': 'Creando juegos desde',
-    'about.f.tools': 'Herramientas',
-    'about.founder': 'Fundador de',
-    'about.members': 'miembros en la comunidad',
-    'about.view': 'Ver comunidad',
-    'games.title': 'Mis juegos',
-    'games.sub': 'Haz clic en un juego para ver sus datos y jugarlo en Roblox.',
-    'games.visits': '{n} visitas',
-    'games.liked': '{p} % de likes',
-    'games.details': 'Ver detalles',
-    'models.title': 'Modelos en Blender',
-    'models.sub': 'Estoy aprendiendo a modelar. Estos son algunos de los modelos que he hecho para mis juegos.',
-    'models.open': 'Ampliar imagen',
-    'services.title': 'Qué puedo hacer por ti',
-    'services.sub': 'Trabajo en Roblox Studio y Blender. Cuéntame tu idea y vemos cómo hacerla.',
-    'services.map.t': 'Mapas para tu juego',
-    'services.map.d': 'Diseño y construyo mapas en Roblox Studio: lobbies, obbies, zonas de tycoon o de simulador. Tú me das la idea y yo la monto.',
-    'services.model.t': 'Modelos 3D sencillos',
-    'services.model.d': 'Props y objetos low poly hechos en Blender, listos para usar en Roblox Studio.',
-    'services.partner.t': 'Entra en uno de mis juegos',
-    'services.partner.d': 'Busco socios que quieran comprar una parte de alguno de mis juegos. Lo que entre irá a anuncios para traer más jugadores.',
-    'services.ask': 'Pedir presupuesto',
-    'services.talk': 'Hablemos',
-    'contact.title': 'Hablemos',
-    'contact.sub': 'Para encargos, colaboraciones o cualquier duda, escríbeme por Discord. También subo contenido a TikTok y YouTube.',
-    'contact.cta': 'Escríbeme por Discord',
-    'contact.discord': 'Únete al servidor',
-    'contact.tiktok': 'Sígueme en TikTok',
-    'contact.youtube': 'Mira mi canal',
-    'contact.community': 'Únete a la comunidad',
-    'footer.note': 'Proyecto independiente, sin relación oficial con Roblox Corporation.',
-    'footer.top': 'Volver arriba',
-    'modal.visits': 'Visitas',
-    'modal.favorites': 'Favoritos',
-    'modal.rating': 'Valoración',
-    'modal.players': 'Jugadores por servidor',
-    'modal.noVotes': 'Sin votos',
-    'modal.dates': 'Publicado el {created}. Última actualización: {updated}.',
-    'modal.play': 'Jugar en Roblox',
-    'modal.close': 'Cerrar',
-    'modal.shot': 'Captura {n} de {name}',
-  },
   en: {
     skip: 'Skip to content',
     'nav.about': 'About',
@@ -195,11 +132,11 @@ const I18N = {
     'nav.menu': 'Open menu',
     socials: 'Social media',
     'hero.status': 'Open for commissions',
-    'hero.hello': "Hi, I'm Iván",
+    'hero.hello': "Hi, I'm Ivan",
     'hero.lead': 'I make Roblox games with solid mechanics, animations and models, built so people have fun and keep coming back. Founder of IvanVoit Studio.',
     'hero.ctaGames': 'See my games',
     'hero.ctaServices': 'Commission a map',
-    'hero.hint': 'Move your mouse over the baseplate and click',
+    'hero.hint': 'Move your mouse and click anywhere on the baseplate',
     'card.followers': 'Followers',
     'card.friends': 'Friends',
     'card.profile': 'View Roblox profile',
@@ -215,7 +152,7 @@ const I18N = {
     'stats.live': 'Live Roblox data, updated {ago}',
     'stats.snapshot': 'Roblox data from {date}',
     'about.title': 'Games worth coming back to',
-    'about.p1': "I'm Iván. I'd wanted to make Roblox games for a long time; I tried once and it didn't quite click. With Claude I found a way to turn my ideas into real games, so I founded IvanVoit Studio and got to work.",
+    'about.p1': "I'm Ivan. I'd wanted to make Roblox games for a long time; I tried once and it didn't quite click. With Claude I found a way to turn my ideas into real games, so I founded IvanVoit Studio and got to work.",
     'about.p2': 'I want to make games with solid mechanics, polished animations and my own models, games that actually hook people. No cash grabs: they have game passes, but what comes first is that players have a good time and a community grows around them.',
     'about.p3': "I'm just getting started and it's going well. If you need a map for your game or want to work with me, get in touch.",
     'about.f.name': 'Name',
@@ -234,6 +171,17 @@ const I18N = {
     'models.title': 'Blender models',
     'models.sub': "I'm learning to model. Here are some of the models I've made for my games.",
     'models.open': 'Enlarge image',
+    'community.title': 'Join IvanVoit Studio',
+    'community.p': 'IvanVoit Studio is my Roblox community. I make games in different genres, from simulators and tycoons to collection games, always built to be fun first.',
+    'community.perk1': 'Be the first to know about new games and updates',
+    'community.perk2': 'Get free codes and in-game rewards',
+    'community.perk3': 'Talk with me and other players on the Discord server',
+    'community.join': 'Join on Roblox',
+    'community.discord': 'Join the Discord',
+    'community.type': 'Roblox community',
+    'community.members': 'members',
+    'community.games': 'games',
+    'community.visits': 'visits',
     'services.title': 'What I can do for you',
     'services.sub': "I work in Roblox Studio and Blender. Tell me your idea and we'll figure out how to build it.",
     'services.map.t': 'Maps for your game',
@@ -247,10 +195,10 @@ const I18N = {
     'contact.title': "Let's talk",
     'contact.sub': 'For commissions, collaborations or any questions, message me on Discord. I also post on TikTok and YouTube.',
     'contact.cta': 'Message me on Discord',
-    'contact.discord': 'Join the server',
-    'contact.tiktok': 'Follow me on TikTok',
-    'contact.youtube': 'Watch my channel',
-    'contact.community': 'Join the community',
+    'contact.discord': 'Send me a message',
+    'contact.serverName': 'IvanVoit Studio server',
+    'contact.server': 'Join the Discord server',
+    'contact.community': 'Roblox community',
     'footer.note': 'Independent project, not affiliated with Roblox Corporation.',
     'footer.top': 'Back to top',
     'modal.visits': 'Visits',
@@ -263,30 +211,112 @@ const I18N = {
     'modal.close': 'Close',
     'modal.shot': '{name} screenshot {n}',
   },
+  es: {
+    skip: 'Saltar al contenido',
+    'nav.about': 'Sobre mí',
+    'nav.games': 'Juegos',
+    'nav.services': 'Servicios',
+    'nav.contact': 'Contacto',
+    'nav.community': 'Comunidad',
+    'nav.menu': 'Abrir menú',
+    socials: 'Redes sociales',
+    'hero.status': 'Disponible para encargos',
+    'hero.hello': 'Hola, soy Ivan',
+    'hero.lead': 'Creo juegos de Roblox con buenas mecánicas, animaciones y modelos, pensados para que la gente se lo pase bien y quiera volver. Fundador de IvanVoit Studio.',
+    'hero.ctaGames': 'Ver mis juegos',
+    'hero.ctaServices': 'Encargar un mapa',
+    'hero.hint': 'Mueve el ratón y haz clic en cualquier parte de la baseplate',
+    'card.followers': 'Seguidores',
+    'card.friends': 'Amigos',
+    'card.profile': 'Ver perfil de Roblox',
+    'card.avatarAlt': 'Avatar de Roblox de IvanVoit',
+    'stats.title': 'IvanVoit Studio en números',
+    'stats.month': 'Mes de experiencia',
+    'stats.months': 'Meses de experiencia',
+    'stats.year': 'Año de experiencia',
+    'stats.years': 'Años de experiencia',
+    'stats.games': 'Juegos publicados',
+    'stats.visits': 'Visitas totales',
+    'stats.members': 'Miembros en IvanVoit Studio',
+    'stats.live': 'Datos reales de Roblox, actualizados {ago}',
+    'stats.snapshot': 'Datos de Roblox del {date}',
+    'about.title': 'Juegos que dan ganas de volver',
+    'about.p1': 'Soy Ivan. Llevaba tiempo queriendo crear juegos en Roblox; lo intenté una vez y no terminó de convencerme. Con Claude encontré la forma de convertir mis ideas en juegos de verdad, así que fundé IvanVoit Studio y me puse a ello.',
+    'about.p2': 'Quiero hacer juegos con buenas mecánicas, animaciones cuidadas y modelos propios, que enganchen. Nada de juegos hechos solo para sacar Robux: tienen sus game passes, pero lo primero es que la gente disfrute y que se forme una comunidad alrededor.',
+    'about.p3': 'Estoy empezando y me está yendo bien. Si necesitas un mapa para tu juego o quieres colaborar conmigo, escríbeme.',
+    'about.f.name': 'Nombre',
+    'about.f.alias': 'Alias',
+    'about.f.roblox': 'En Roblox',
+    'about.f.since': 'Creando juegos desde',
+    'about.f.tools': 'Herramientas',
+    'about.founder': 'Fundador de',
+    'about.members': 'miembros en la comunidad',
+    'about.view': 'Ver comunidad',
+    'games.title': 'Mis juegos',
+    'games.sub': 'Haz clic en un juego para ver sus datos y jugarlo en Roblox.',
+    'games.visits': '{n} visitas',
+    'games.liked': '{p} % de likes',
+    'games.details': 'Ver detalles',
+    'models.title': 'Modelos en Blender',
+    'models.sub': 'Estoy aprendiendo a modelar. Estos son algunos de los modelos que he hecho para mis juegos.',
+    'models.open': 'Ampliar imagen',
+    'community.title': 'Únete a IvanVoit Studio',
+    'community.p': 'IvanVoit Studio es mi comunidad en Roblox. Hago juegos de distintos géneros, desde simuladores y tycoons hasta juegos de colección, siempre pensados para que primero sean divertidos.',
+    'community.perk1': 'Entérate antes que nadie de los juegos nuevos y las actualizaciones',
+    'community.perk2': 'Consigue códigos gratis y recompensas dentro del juego',
+    'community.perk3': 'Habla conmigo y con otros jugadores en el servidor de Discord',
+    'community.join': 'Unirme en Roblox',
+    'community.discord': 'Entrar al Discord',
+    'community.type': 'Comunidad de Roblox',
+    'community.members': 'miembros',
+    'community.games': 'juegos',
+    'community.visits': 'visitas',
+    'services.title': 'Qué puedo hacer por ti',
+    'services.sub': 'Trabajo en Roblox Studio y Blender. Cuéntame tu idea y vemos cómo hacerla.',
+    'services.map.t': 'Mapas para tu juego',
+    'services.map.d': 'Diseño y construyo mapas en Roblox Studio: lobbies, obbies, zonas de tycoon o de simulador. Tú me das la idea y yo la monto.',
+    'services.model.t': 'Modelos 3D sencillos',
+    'services.model.d': 'Props y objetos low poly hechos en Blender, listos para usar en Roblox Studio.',
+    'services.partner.t': 'Entra en uno de mis juegos',
+    'services.partner.d': 'Busco socios que quieran comprar una parte de alguno de mis juegos. Lo que entre irá a anuncios para traer más jugadores.',
+    'services.ask': 'Pedir presupuesto',
+    'services.talk': 'Hablemos',
+    'contact.title': 'Hablemos',
+    'contact.sub': 'Para encargos, colaboraciones o cualquier duda, escríbeme por Discord. También subo contenido a TikTok y YouTube.',
+    'contact.cta': 'Escríbeme por Discord',
+    'contact.discord': 'Envíame un mensaje',
+    'contact.serverName': 'Servidor de IvanVoit Studio',
+    'contact.server': 'Únete al servidor de Discord',
+    'contact.community': 'Comunidad de Roblox',
+    'footer.note': 'Proyecto independiente, sin relación oficial con Roblox Corporation.',
+    'footer.top': 'Volver arriba',
+    'modal.visits': 'Visitas',
+    'modal.favorites': 'Favoritos',
+    'modal.rating': 'Valoración',
+    'modal.players': 'Jugadores por servidor',
+    'modal.noVotes': 'Sin votos',
+    'modal.dates': 'Publicado el {created}. Última actualización: {updated}.',
+    'modal.play': 'Jugar en Roblox',
+    'modal.close': 'Cerrar',
+    'modal.shot': 'Captura {n} de {name}',
+  },
 };
 
 /* ===================== 3. CÓDIGO ===================== */
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-const store = {
-  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-  set(key, value) { try { localStorage.setItem(key, value); } catch { /* sin almacenamiento */ } },
-};
-
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-let lang = store.get('lang') || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
-if (!I18N[lang]) lang = 'es';
-
+let lang = I18N[CONFIG.defaultLanguage] ? CONFIG.defaultLanguage : 'en';
 let stats = FALLBACK_STATS;
 let statsAreLive = false;
 let countedUp = false;
 
 const locale = () => (lang === 'es' ? 'es-ES' : 'en-US');
 const t = (key, vars = {}) =>
-  (I18N[lang][key] ?? I18N.es[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  (I18N[lang][key] ?? I18N.en[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 const fmt = (n) => new Intl.NumberFormat(locale()).format(n);
 const fmtDate = (iso, opts = { day: 'numeric', month: 'long', year: 'numeric' }) =>
   new Intl.DateTimeFormat(locale(), opts).format(new Date(iso));
@@ -334,8 +364,10 @@ function setImage(img, sources, onFail) {
   next();
 }
 
-function cleanName(name = '') {
-  return name.replace(/^\s*\[[^\]]*\]\s*/, '').trim();
+const cleanName = (name = '') => name.replace(/^\s*\[[^\]]*\]\s*/, '').trim();
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 function gameList() {
@@ -345,11 +377,12 @@ function gameList() {
     return {
       ...live,
       ...cfg,
-      name: cfg.name || cleanName(live.name),
+      name: cleanName(live.name) || cfg.name,
       thumbnails: shots,
       icon: cfg.icon || live.icon,
       link: cfg.link || `https://www.roblox.com/games/${cfg.placeId || live.placeId}`,
       description: cfg.description?.[lang] || live.description || '',
+      extra: cfg.extra || [],
     };
   });
 }
@@ -409,9 +442,16 @@ function renderStats() {
     if (countedUp || reduceMotion) el.textContent = fmt(value) + suffix;
   });
 
+  const plain = {
+    displayName: stats.user?.displayName,
+    followers: stats.user?.followers,
+    friends: stats.user?.friends,
+    members: stats.group?.members,
+    games: stats.totals?.games,
+    visits: stats.totals?.visits,
+  };
   $$('[data-stat]').forEach((el) => {
-    const key = el.dataset.stat;
-    const value = key === 'members' ? stats.group?.members : stats.user?.[key];
+    const value = plain[el.dataset.stat];
     if (value !== undefined && value !== null) el.textContent = typeof value === 'number' ? fmt(value) : value;
   });
 
@@ -471,9 +511,11 @@ function renderGames() {
   grid.innerHTML = '';
   gameList().forEach((game, index) => {
     const pct = likePercent(game);
+    const cardExtra = game.extra.find((x) => x.onCard);
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'game';
+    card.dataset.tilt = '6';
     card.setAttribute('aria-haspopup', 'dialog');
     card.innerHTML = `
       <span class="game__media">
@@ -489,6 +531,7 @@ function renderGames() {
         <span class="game__meta">
           <span><svg aria-hidden="true"><use href="#i-eye"/></svg>${t('games.visits', { n: fmt(game.visits || 0) })}</span>
           ${pct !== null ? `<span><svg aria-hidden="true"><use href="#i-thumb"/></svg>${t('games.liked', { p: pct })}</span>` : ''}
+          ${cardExtra ? `<span title="${escapeHtml(cardExtra.note?.[lang] || '')}"><svg aria-hidden="true"><use href="#i-clock"/></svg>${escapeHtml(cardExtra.value)}</span>` : ''}
           <span class="game__more">${t('games.details')}</span>
         </span>
       </span>`;
@@ -510,15 +553,16 @@ function fillModal(index) {
   setImage($('#modalIcon'), [game.icon]);
 
   const rows = [
-    [t('modal.visits'), fmt(game.visits || 0)],
-    [t('modal.favorites'), fmt(game.favorites || 0)],
-    [t('modal.rating'), pct === null ? t('modal.noVotes') : `${pct} %`, pct],
-    [t('modal.players'), game.maxPlayers ? fmt(game.maxPlayers) : '-'],
+    { label: t('modal.visits'), value: fmt(game.visits || 0) },
+    { label: t('modal.favorites'), value: fmt(game.favorites || 0) },
+    { label: t('modal.rating'), value: pct === null ? t('modal.noVotes') : `${pct} %`, bar: pct },
+    { label: t('modal.players'), value: game.maxPlayers ? fmt(game.maxPlayers) : '-' },
+    ...game.extra.map((x) => ({ label: x.label[lang], value: x.value, note: x.note?.[lang], wide: true })),
   ];
   $('#modalStats').innerHTML = rows
-    .map(([label, value, bar]) => `<div><dt>${label}</dt><dd>${value}</dd>${
-      typeof bar === 'number' ? `<span class="rating-bar"><span style="width:${bar}%"></span></span>` : ''
-    }</div>`)
+    .map((r) => `<div${r.wide ? ' class="is-wide"' : ''}><dt>${escapeHtml(r.label)}</dt><dd>${escapeHtml(r.value)}${
+      r.note ? ` <small>${escapeHtml(r.note)}</small>` : ''
+    }</dd>${typeof r.bar === 'number' ? `<span class="rating-bar"><span style="width:${r.bar}%"></span></span>` : ''}</div>`)
     .join('');
 
   $('#modalDates').textContent = game.created
@@ -554,10 +598,6 @@ function openGame(index) {
   $('#gameModal').showModal();
 }
 
-function escapeHtml(text) {
-  return String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
 /* ---------- Modelos de Blender ---------- */
 let modelsRendered = false;
 
@@ -572,20 +612,20 @@ function renderModels() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'model';
+    btn.dataset.tilt = '8';
     btn.hidden = true;
     btn.setAttribute('aria-label', t('models.open'));
     btn.innerHTML = `<img alt="${escapeHtml(model.caption || '')}" loading="lazy">${
       model.caption ? `<span class="model__caption">${escapeHtml(model.caption)}</span>` : ''
     }`;
     const img = $('img', btn);
-    img.onload = () => { btn.hidden = false; $('#modelos').hidden = false; };
+    img.onload = () => { btn.hidden = false; $('#models').hidden = false; };
     img.onerror = () => btn.remove();
     img.src = model.src;
     btn.addEventListener('click', () => {
-      const box = $('#lightbox');
       $('#lightboxImg').src = model.src;
       $('#lightboxImg').alt = model.caption || '';
-      box.showModal();
+      $('#lightbox').showModal();
     });
     grid.appendChild(btn);
   });
@@ -609,32 +649,66 @@ function setupNav() {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  const closeMenu = () => {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
   toggle.addEventListener('click', () => {
     const open = !nav.classList.contains('is-open');
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
   });
-  $$('#navLinks a').forEach((a) => a.addEventListener('click', () => {
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }));
+  $$('#navLinks a, .nav__community').forEach((a) => a.addEventListener('click', closeMenu));
 
   $$('.lang button').forEach((b) => b.addEventListener('click', () => {
     lang = b.dataset.lang;
-    store.set('lang', lang);
     applyLanguage();
+    setupTitle();
   }));
 
   if ('IntersectionObserver' in window) {
-    const links = $$('#navLinks a');
+    const links = $$('#navLinks a, .nav__community');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         links.forEach((a) => a.setAttribute('aria-current', String(a.hash === `#${entry.target.id}`)));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['sobre-mi', 'juegos', 'servicios', 'contacto'].forEach((id) => io.observe(document.getElementById(id)));
+    ['top', 'about', 'games', 'community', 'services', 'contact'].forEach((id) => io.observe(document.getElementById(id)));
   }
+}
+
+/* ---------- Título: cada letra se levanta cerca del ratón ---------- */
+let titleLetters = [];
+
+function setupTitle() {
+  const h1 = $('#heroTitle');
+  const text = h1.dataset.text || h1.textContent.trim();
+  h1.dataset.text = text;
+  h1.setAttribute('aria-label', text);
+  const stops = [[255, 255, 255], [236, 229, 255], [191, 168, 255], [95, 141, 255]];
+  const colorAt = (p) => {
+    const x = p * (stops.length - 1);
+    const i = Math.min(stops.length - 2, Math.floor(x));
+    const f = x - i;
+    return stops[i].map((c, k) => Math.round(c + (stops[i + 1][k] - c) * f));
+  };
+  h1.innerHTML = [...text]
+    .map((ch, i, all) => `<span class="letter" aria-hidden="true" style="color:rgb(${colorAt(i / Math.max(1, all.length - 1)).join(',')})">${escapeHtml(ch)}</span>`)
+    .join('');
+  titleLetters = $$('.letter', h1).map((el) => ({ el, x: 0, y: 0, lift: 0 }));
+  measureTitle();
+}
+
+function measureTitle() {
+  titleLetters.forEach((l) => {
+    const prev = l.el.style.transform;
+    l.el.style.transform = 'none';
+    const r = l.el.getBoundingClientRect();
+    l.x = r.left + r.width / 2 + window.scrollX;
+    l.y = r.top + r.height / 2 + window.scrollY;
+    l.el.style.transform = prev;
+  });
 }
 
 /* ---------- Efectos de ratón ---------- */
@@ -642,26 +716,42 @@ function setupPointerEffects() {
   if (reduceMotion || !finePointer) return;
 
   const glow = $('.cursor-glow');
-  let gx = 0;
-  let gy = 0;
-  let queued = false;
-  window.addEventListener('pointermove', (e) => {
-    gx = e.clientX;
-    gy = e.clientY;
-    glow.classList.add('is-on');
-    if (!queued) {
-      queued = true;
-      requestAnimationFrame(() => {
-        glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-        queued = false;
-      });
-    }
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => glow.classList.remove('is-on'));
-
-  // La tarjeta del avatar se inclina siguiendo el ratón
   const hero = $('.hero');
   const card = $('#avatarCard');
+  let mx = -9999;
+  let my = -9999;
+  let queued = false;
+
+  const frame = () => {
+    queued = false;
+    glow.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+
+    // Letras del título
+    const px = mx + window.scrollX;
+    const py = my + window.scrollY;
+    titleLetters.forEach((l) => {
+      const dx = px - l.x;
+      const dy = (py - l.y) * 1.3;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      const k = Math.max(0, 1 - d / 240);
+      const e = k * k * (3 - 2 * k);
+      l.el.style.transform = e > 0.001 ? `translateY(${(-e * 20).toFixed(1)}px) scale(${(1 + e * 0.08).toFixed(3)})` : '';
+    });
+  };
+
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX;
+    my = e.clientY;
+    glow.classList.add('is-on');
+    if (!queued) { queued = true; requestAnimationFrame(frame); }
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => glow.classList.remove('is-on'));
+  window.addEventListener('resize', measureTitle);
+  document.fonts?.ready.then(measureTitle);
+  setTimeout(measureTitle, 1300); // después de la animación de entrada
+
+  // La tarjeta del avatar se inclina siguiendo el ratón
   hero.addEventListener('pointermove', (e) => {
     const r = card.getBoundingClientRect();
     const dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
@@ -671,187 +761,285 @@ function setupPointerEffects() {
     card.style.setProperty('--rx', `${(-dy * 10).toFixed(2)}deg`);
     card.style.setProperty('--gx', `${((e.clientX - r.left) / r.width) * 100}%`);
     card.style.setProperty('--gy', `${((e.clientY - r.top) / r.height) * 100}%`);
-    hero.style.setProperty('--mx', (e.clientX / window.innerWidth).toFixed(3));
   });
   hero.addEventListener('pointerleave', () => {
     card.classList.remove('is-tilting');
     card.style.setProperty('--rx', '0deg');
     card.style.setProperty('--ry', '0deg');
   });
+
+  // Tarjetas que se inclinan (data-tilt) con una luz que sigue al ratón
+  let tilted = null;
+  const resetTilt = (el) => {
+    el.classList.remove('is-tilting');
+    el.style.transform = '';
+  };
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.target.closest('[data-tilt]');
+    if (tilted && tilted !== el) resetTilt(tilted);
+    tilted = el;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    const max = Number(el.dataset.tilt) || 6;
+    el.classList.add('is-tilting');
+    el.style.setProperty('--sx', `${(x * 100).toFixed(1)}%`);
+    el.style.setProperty('--sy', `${(y * 100).toFixed(1)}%`);
+    el.style.transform = `perspective(900px) rotateX(${((0.5 - y) * max).toFixed(2)}deg) rotateY(${((x - 0.5) * max).toFixed(2)}deg) translateY(-4px)`;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { if (tilted) resetTilt(tilted); tilted = null; });
+
+  // Botones "magnéticos": se mueven un poco hacia el ratón
+  const MAGNETS = '.btn, .socials a, .nav__links a, .lang button, .service__link, .brand, .nav__toggle, .modal__close';
+  let magnet = null;
+  const release = (el) => { el.style.translate = ''; };
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.target.closest(MAGNETS);
+    if (magnet && magnet !== el) release(magnet);
+    magnet = el;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    const pull = el.classList.contains('btn--block') ? 0.08 : 0.25;
+    el.style.translate = `${(dx * pull).toFixed(1)}px ${(dy * pull * 1.2).toFixed(1)}px`;
+  }, { passive: true });
 }
 
-/* ---------- Baseplate interactiva del hero ----------
+/* ---------- Fondo: baseplate interactiva en toda la página ----------
    Un suelo de studs en perspectiva, como la baseplate de Roblox Studio.
-   Los studs se levantan y se iluminan donde está el ratón;
-   al hacer clic sale una onda. */
+   Los studs se levantan y se iluminan donde está el ratón, al hacer clic
+   sale una onda, y el suelo se desplaza un poco al hacer scroll. */
 function setupBaseplate() {
   const canvas = $('#plate');
-  const hero = canvas.parentElement;
   const ctx = canvas.getContext('2d');
   const F = 800; // distancia focal de la "cámara"
+  const SCROLL_SPEED = 0.01; // cuánto avanza el suelo por cada píxel de scroll
+  const RING = 256;
 
   let W = 0;
   let H = 0;
   let horizon = 0;
   let camH = 10;
   let zNear = 10;
-  let zFar = 60;
-  let studs = [];
+  let zTop = 60;
+  let cols = 0;
+  let maxHalf = 0;
+  let lifts = new Float32Array(0);
+  let prevMin = null;
+  let prevMax = null;
   let running = false;
-  let inView = true;
+  let camZ = -window.scrollY * SCROLL_SPEED;
+  let lastPing = 0;
   const t0 = performance.now();
-  const pointer = { u: 0, z: 0, tu: 0, tz: 0, active: false, onFloor: false };
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
   const ripples = [];
 
-  // Pantalla -> posición en el suelo
+  const now = () => (performance.now() - t0) / 1000;
+
+  // Pantalla -> posición en el suelo (z en coordenadas de cámara)
   function toFloor(sx, sy) {
-    if (sy <= horizon + 4) return null;
-    const z = (F * camH) / (sy - horizon);
-    return { u: ((sx - W / 2) * z) / F, z };
+    if (sy <= horizon + 2) return null;
+    const zc = (F * camH) / (sy - horizon);
+    return { u: ((sx - W / 2) * zc) / F, zc };
   }
 
   function resize() {
-    const rect = hero.getBoundingClientRect();
-    W = rect.width;
-    H = rect.height;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const small = W < 700;
-    horizon = Math.min(H * 0.26, 250);
-    const nearSpacing = small ? 46 : 66; // separación de studs abajo del todo (px)
-    const farSpacing = small ? 12 : 13; // separación de los más lejanos (px)
-    camH = (H - horizon) / nearSpacing;
-    zNear = F / nearSpacing;
-    zFar = F / farSpacing;
-
-    studs = [];
-    for (let z = Math.ceil(zFar); z >= Math.floor(zNear); z--) {
-      const half = Math.ceil((W / 2) * z / F) + 1;
-      for (let u = -half; u <= half; u++) studs.push({ u, z, lift: 0 });
-    }
-    if (!running) draw(performance.now());
+    const near = small ? 50 : 66; // separación de studs abajo (px)
+    const far = small ? 15 : 14; // separación de studs arriba (px)
+    camH = H / (near - far);
+    horizon = -camH * far; // horizonte por encima de la pantalla: el suelo la cubre entera
+    zNear = F / near;
+    zTop = F / far;
+    maxHalf = Math.ceil(((W / 2) * (zTop + 2)) / F) + 2;
+    cols = maxHalf * 2 + 1;
+    lifts = new Float32Array(RING * cols);
+    prevMin = prevMax = null;
+    if (!running) draw();
   }
 
-  function update(now) {
-    const time = (now - t0) / 1000;
-    pointer.u += (pointer.tu - pointer.u) * 0.18;
-    pointer.z += (pointer.tz - pointer.z) * 0.18;
-
-    // Sin ratón: un "cursor fantasma" se pasea despacio por la baseplate
-    let pu = pointer.u;
-    let pz = pointer.z;
-    let strength = pointer.active && pointer.onFloor ? 1 : 0;
-    if (!pointer.active) {
-      pz = zNear + 5 + 9 * (0.5 + 0.5 * Math.sin(time * 0.43 + 1.1));
-      pu = Math.sin(time * 0.29) * ((W / 2) * pz / F) * 0.55 + ((W * 0.12) * pz) / F;
-      strength = 0.65;
-    }
-
-    for (let i = ripples.length - 1; i >= 0; i--) if (time - ripples[i].t > 2.2) ripples.splice(i, 1);
-
-    const radius = 4.2;
-    for (const s of studs) {
-      let target = 0;
-      if (strength > 0) {
-        const du = s.u - pu;
-        const dz = s.z - pz;
-        const d = Math.sqrt(du * du + dz * dz);
-        if (d < radius) {
-          const k = 1 - d / radius;
-          target = k * k * (3 - 2 * k) * strength;
-        }
-      }
-      target += 0.05 * (0.5 + 0.5 * Math.sin(s.u * 0.45 + s.z * 0.3 - time * 1.5));
-      for (const rp of ripples) {
-        const age = time - rp.t;
-        const du = s.u - rp.u;
-        const dz = s.z - rp.z;
-        const rd = Math.sqrt(du * du + dz * dz);
-        const k = 1 - Math.abs(rd - age * 13) / 1.6;
-        if (k > 0) target += k * (1 - age / 2.2);
-      }
-      s.lift += (Math.min(target, 1.2) - s.lift) * 0.16;
-    }
-    return { pu, pz, strength };
+  function ping(time) {
+    // Pequeñas ondas aleatorias para que el fondo siempre tenga algo de vida
+    const f = toFloor(W * (0.1 + Math.random() * 0.8), H * (0.15 + Math.random() * 0.8));
+    if (f) ripples.push({ u: f.u, z: f.zc + camZ, zc: f.zc, t: time, amp: 0.45 });
   }
 
-  function draw(now) {
-    const { pu, pz, strength } = update(now);
+  function draw() {
+    const time = now();
+    camZ += (-window.scrollY * SCROLL_SPEED - camZ) * 0.12;
+
+    // Posición del ratón (o del "cursor fantasma" si no hay ratón)
+    let sx;
+    let sy;
+    let strength;
+    if (pointer.active) {
+      pointer.x += (pointer.tx - pointer.x) * 0.2;
+      pointer.y += (pointer.ty - pointer.y) * 0.2;
+      sx = pointer.x;
+      sy = pointer.y;
+      strength = 1;
+    } else {
+      sx = W * (0.5 + 0.36 * Math.sin(time * 0.27));
+      sy = H * (0.56 + 0.3 * Math.sin(time * 0.41 + 1.1));
+      strength = 0.55;
+    }
+    const pf = toFloor(sx, sy);
+    const pu = pf ? pf.u : 0;
+    const pz = pf ? pf.zc + camZ : -999;
+    const radius = pf ? ((W < 700 ? 140 : 210) * pf.zc) / F : 0;
+
+    if (!reduceMotion && time - lastPing > 2.4) { lastPing = time; ping(time); }
+    for (let i = ripples.length - 1; i >= 0; i--) if (time - ripples[i].t > 2.4) ripples.splice(i, 1);
+
     ctx.clearRect(0, 0, W, H);
 
-    // Línea de horizonte con brillo
-    const hz = ctx.createLinearGradient(0, horizon - 60, 0, horizon + 120);
-    hz.addColorStop(0, 'rgba(140,108,242,0)');
-    hz.addColorStop(0.35, 'rgba(140,108,242,0.18)');
-    hz.addColorStop(1, 'rgba(140,108,242,0)');
-    ctx.fillStyle = hz;
-    ctx.fillRect(0, horizon - 60, W, 180);
-
     // Luz en el suelo bajo el cursor
-    if (strength > 0) {
-      const gx = W / 2 + (F * pu) / pz;
-      const gy = horizon + (F * camH) / pz;
-      const gr = (F * 6) / pz;
-      const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
-      glow.addColorStop(0, `rgba(140,108,242,${0.28 * strength})`);
+    if (pf) {
+      const gr = radius * 1.5 * (F / pf.zc);
+      const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, gr);
+      glow.addColorStop(0, `rgba(140,108,242,${0.26 * strength})`);
       glow.addColorStop(1, 'rgba(140,108,242,0)');
       ctx.save();
-      ctx.translate(gx, gy);
-      ctx.scale(1, Math.min(1, camH / pz + 0.15));
-      ctx.translate(-gx, -gy);
+      ctx.translate(sx, sy);
+      ctx.scale(1, Math.min(1, camH / pf.zc + 0.2));
+      ctx.translate(-sx, -sy);
       ctx.fillStyle = glow;
-      ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+      ctx.fillRect(sx - gr, sy - gr, gr * 2, gr * 2);
       ctx.restore();
     }
 
-    const span = zFar - zNear;
-    for (const s of studs) {
-      const scale = F / s.z;
-      const x = W / 2 + s.u * scale;
-      if (x < -scale || x > W + scale) continue;
+    const rMin = Math.ceil(zNear * 0.9 + camZ);
+    const rMax = Math.floor(zTop + 1 + camZ);
+    const span = zTop - zNear;
+    const lit = [];
+
+    for (let r = rMax; r >= rMin; r--) {
+      // Filas que acaban de entrar en pantalla empiezan sin levantar
+      if (prevMin === null || r < prevMin || r > prevMax) {
+        lifts.fill(0, ((r % RING) + RING) % RING * cols, (((r % RING) + RING) % RING + 1) * cols);
+      }
+      const zc = r - camZ;
+      if (zc < 1) continue;
+      const scale = F / zc;
       const y = horizon + camH * scale;
       const rx = 0.3 * scale;
-      const ry = rx * Math.min(0.75, camH / s.z + 0.08);
-      const h = (0.16 + s.lift * 0.62) * scale;
-      const top = y - h;
-      const l = Math.min(1, s.lift);
-      const fog = 1 - 0.75 * Math.min(1, Math.max(0, (s.z - zNear) / span));
+      const ry = rx * Math.min(0.75, camH / zc + 0.08);
+      const half = Math.min(maxHalf, Math.ceil(W / 2 / scale) + 1);
+      const slot = (((r % RING) + RING) % RING) * cols + maxHalf;
+      const fog = Math.min(1, Math.max(0, (zc - zNear) / span));
+      const sides = new Path2D();
+      const tops = new Path2D();
+      const withSides = scale > 22; // los studs lejanos son tan pequeños que basta con la parte de arriba
 
-      // Lila a la izquierda, azul a la derecha
-      const k = Math.min(1, Math.max(0, x / W));
-      const cr = 191 + (95 - 191) * k;
-      const cg = 168 + (141 - 168) * k;
-      const mix = (a, b) => (a + (b - a) * l) * fog + 10 * (1 - fog);
+      for (let u = -half; u <= half; u++) {
+        let target = 0;
+        if (strength > 0 && radius > 0) {
+          const du = u - pu;
+          const dz = r - pz;
+          if (Math.abs(du) < radius && Math.abs(dz) < radius) {
+            const d = Math.sqrt(du * du + dz * dz);
+            if (d < radius) {
+              const k = 1 - d / radius;
+              target = k * k * (3 - 2 * k) * strength;
+            }
+          }
+        }
+        target += 0.09 * (0.5 + 0.5 * Math.sin(u * 0.45 + r * 0.32 - time * 1.4));
+        for (const rp of ripples) {
+          const age = time - rp.t;
+          const du = u - rp.u;
+          const dz = r - rp.z;
+          const rd = Math.sqrt(du * du + dz * dz);
+          const unit = rp.zc / F; // 1 px en pantalla, en unidades del suelo
+          const k = 1 - Math.abs(rd - age * 520 * unit) / (80 * unit);
+          if (k > 0) target += k * (1 - age / 2.4) * rp.amp;
+        }
+        const i = slot + u;
+        const lift = (lifts[i] += (Math.min(target, 1.2) - lifts[i]) * 0.16);
 
-      ctx.fillStyle = `rgb(${mix(17, cr * 0.42) | 0},${mix(13, cg * 0.38) | 0},${mix(46, 190) | 0})`;
-      ctx.beginPath();
-      ctx.moveTo(x - rx, top);
-      ctx.lineTo(x - rx, y);
-      ctx.ellipse(x, y, rx, ry, 0, Math.PI, 0, true);
-      ctx.lineTo(x + rx, top);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = `rgb(${mix(30, cr) | 0},${mix(24, cg) | 0},${mix(74, 255) | 0})`;
-      ctx.beginPath();
-      ctx.ellipse(x, top, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      if (l > 0.2) {
-        ctx.fillStyle = `rgba(255,255,255,${(0.45 * (l - 0.2) * fog).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.ellipse(x - rx * 0.3, top - ry * 0.15, rx * 0.38, ry * 0.36, 0, 0, Math.PI * 2);
-        ctx.fill();
+        const x = W / 2 + u * scale;
+        const h = (0.14 + lift * 0.6) * scale;
+        if (lift > 0.16) {
+          lit.push(x, y, rx, ry, h, lift, fog);
+          continue;
+        }
+        const top = y - h;
+        if (withSides) {
+          sides.moveTo(x - rx, top);
+          sides.lineTo(x - rx, y);
+          sides.ellipse(x, y, rx, ry, 0, Math.PI, 0, true);
+          sides.lineTo(x + rx, top);
+          sides.closePath();
+        }
+        tops.moveTo(x + rx, top);
+        tops.ellipse(x, top, rx, ry, 0, 0, Math.PI * 2);
       }
+
+      // Studs en reposo de esta fila (de una vez)
+      const dim = 1 - 0.7 * fog;
+      if (withSides) {
+        ctx.fillStyle = `rgb(${(10 + 8 * dim) | 0},${(8 + 6 * dim) | 0},${(33 + 15 * dim) | 0})`;
+        ctx.fill(sides);
+      }
+      ctx.fillStyle = `rgb(${(10 + 22 * dim) | 0},${(8 + 18 * dim) | 0},${(33 + 45 * dim) | 0})`;
+      ctx.fill(tops);
+
+      // Studs iluminados de esta fila
+      for (let j = 0; j < lit.length; j += 7) {
+        const x = lit[j];
+        const yy = lit[j + 1];
+        const srx = lit[j + 2];
+        const sry = lit[j + 3];
+        const h = lit[j + 4];
+        const l = Math.min(1, lit[j + 5]);
+        const f = 1 - 0.35 * lit[j + 6];
+        const k = Math.min(1, Math.max(0, x / W));
+        const cr = 191 + (95 - 191) * k;
+        const cg = 168 + (141 - 168) * k;
+        const mix = (a, b) => (a + (b - a) * l) * f + 10 * (1 - f);
+        const top = yy - h;
+
+        ctx.fillStyle = `rgb(${mix(18, cr * 0.42) | 0},${mix(14, cg * 0.38) | 0},${mix(48, 190) | 0})`;
+        ctx.beginPath();
+        ctx.moveTo(x - srx, top);
+        ctx.lineTo(x - srx, yy);
+        ctx.ellipse(x, yy, srx, sry, 0, Math.PI, 0, true);
+        ctx.lineTo(x + srx, top);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = `rgb(${mix(32, cr) | 0},${mix(26, cg) | 0},${mix(78, 255) | 0})`;
+        ctx.beginPath();
+        ctx.ellipse(x, top, srx, sry, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (l > 0.3) {
+          ctx.fillStyle = `rgba(255,255,255,${(0.45 * (l - 0.3) * f).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.ellipse(x - srx * 0.3, top - sry * 0.15, srx * 0.38, sry * 0.36, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      lit.length = 0;
     }
+    prevMin = rMin;
+    prevMax = rMax;
   }
 
-  function loop(now) {
+  function loop() {
     if (!running) return;
-    draw(now);
+    draw();
     requestAnimationFrame(loop);
   }
 
@@ -865,56 +1053,50 @@ function setupBaseplate() {
     }
   }
 
-  const local = (e) => {
-    const r = hero.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  };
-
-  hero.addEventListener('pointermove', (e) => {
+  window.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    const p = local(e);
-    const f = toFloor(p.x, p.y);
-    pointer.onFloor = Boolean(f);
-    if (!f) return;
-    if (!pointer.active) { pointer.u = f.u; pointer.z = f.z; }
-    pointer.tu = f.u;
-    pointer.tz = f.z;
+    if (!pointer.active) { pointer.x = e.clientX; pointer.y = e.clientY; }
+    pointer.tx = e.clientX;
+    pointer.ty = e.clientY;
     pointer.active = true;
-  });
-  hero.addEventListener('pointerleave', () => { pointer.active = false; });
-  hero.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('a, button, .avatar-card')) return;
-    const p = local(e);
-    const f = toFloor(p.x, p.y);
-    if (f) ripples.push({ u: f.u, z: f.z, t: (performance.now() - t0) / 1000 });
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { pointer.active = false; });
+  window.addEventListener('blur', () => { pointer.active = false; });
+
+  // Clic (o toque) en cualquier parte que no sea un botón o enlace: onda
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a, button, dialog, input, textarea, select, label')) return;
+    const f = toFloor(e.clientX, e.clientY);
+    if (f) ripples.push({ u: f.u, z: f.zc + camZ, zc: f.zc, t: now(), amp: 1 });
   });
 
-  // Recalcula cuando cambia el tamaño del hero (ventana, fuentes o imágenes cargadas)
-  let resizeTimer;
-  const onResize = () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(resize, 100);
+  // El fondo pierde un poco de fuerza al bajar, para que el texto se lea bien
+  const fade = () => {
+    const p = Math.min(1, window.scrollY / (window.innerHeight * 0.9));
+    canvas.style.opacity = (1 - 0.38 * p).toFixed(3);
+    if (reduceMotion) draw();
   };
-  if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(hero);
-  else window.addEventListener('resize', onResize);
+  window.addEventListener('scroll', fade, { passive: true });
+  fade();
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      setRunning(inView && !document.hidden);
-    }).observe(hero);
-  }
-  document.addEventListener('visibilitychange', () => setRunning(inView && !document.hidden));
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      // En móvil la barra del navegador cambia la altura al hacer scroll: solo se recalcula si cambia mucho
+      if (!finePointer && Math.abs(window.innerWidth - W) < 2 && Math.abs(window.innerHeight - H) < 140) return;
+      resize();
+    }, 150);
+  });
+  document.addEventListener('visibilitychange', () => setRunning(!document.hidden));
 
   resize();
   if (!reduceMotion) {
     // Onda de bienvenida al cargar, desde los pies del avatar
     setTimeout(() => {
       const card = $('#avatarCard').getBoundingClientRect();
-      const r = hero.getBoundingClientRect();
-      const f = toFloor(card.left - r.left + card.width / 2, Math.min(card.bottom - r.top, H - 40)) ||
-        { u: 0, z: zNear + 4 };
-      ripples.push({ u: f.u, z: f.z, t: (performance.now() - t0) / 1000 });
+      const f = toFloor(card.left + card.width / 2, Math.min(card.bottom, H - 40)) || toFloor(W / 2, H * 0.7);
+      if (f) ripples.push({ u: f.u, z: f.zc + camZ, zc: f.zc, t: now(), amp: 1 });
     }, 450);
     setRunning(true);
   }
@@ -927,6 +1109,7 @@ applyImages();
 setupDialogs();
 setupNav();
 applyLanguage();
+setupTitle();
 watchStats();
 setupPointerEffects();
 setupBaseplate();

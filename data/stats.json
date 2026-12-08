@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:40:00.000Z",
+  "updatedAt": "2026-12-08T17:15:00.000Z",
   "user": {
     "id": 3092750017,
     "name": "tw_ivanvoit",
@@ -17,16 +17,16 @@
   },
   "totals": {
     "games": 2,
-    "visits": 427
+    "visits": 428
   },
   "games": [
     {
       "universeId": 10778595938,
       "placeId": 122346808725339,
-      "name": "[🎄] Shoot Arrows For Pets",
+      "name": "[🎄] Shoot Geodes For Animals",
       "description": "",
       "genre": "Incremental Simulator",
-      "visits": 400,
+      "visits": 401,
       "playing": 0,
       "favorites": 4,
       "maxPlayers": 4,

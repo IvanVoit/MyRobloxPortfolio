@@ -1,6 +1,6 @@
 # IvanVoit Studio | Portfolio
 
-Portfolio de Iván (IvanVoit), fundador de IvanVoit Studio: juegos de Roblox, mapas por encargo y modelos en Blender.
+Portfolio de Ivan (IvanVoit), fundador de IvanVoit Studio: juegos de Roblox, mapas por encargo y modelos en Blender.
 
 ## Archivos
 
@@ -37,10 +37,12 @@ GitHub pausa las tareas programadas si un repositorio público pasa 60 días sin
 
 ## Qué cambias tú (al principio de `script.js`)
 
-- `links`: tus enlaces de Discord, TikTok y YouTube.
-- `games`: los juegos que aparecen en la web, su descripción y su enlace.
+- `defaultLanguage`: idioma con el que se abre la web (`'en'` o `'es'`).
+- `links`: tus enlaces (perfil y servidor de Discord, TikTok, YouTube, Roblox y la comunidad).
+- `games`: los juegos que aparecen en la web, su descripción y su enlace. El nombre se lee solo de Roblox.
+  En `extra` van datos que Roblox no publica, como el tiempo medio de juego del Creator Hub: cámbialos a mano cuando quieras.
 - `models`: las imágenes de tus modelos de Blender.
-- Los textos de la web están en `I18N`, en español (`es`) e inglés (`en`).
+- Los textos de la web están en `I18N`, en inglés (`en`) y español (`es`).
 
 ## Imágenes (carpeta `Images`)
 
