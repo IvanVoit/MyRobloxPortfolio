@@ -43,9 +43,8 @@
     <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/></g></symbol>
   </svg>
 
-  <!-- Fondo: baseplate de studs interactiva (toda la página) -->
-  <canvas class="plate" id="plate" aria-hidden="true"></canvas>
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <!-- Fondo de la página: se mueve solo, no reacciona al ratón -->
+  <div class="drift" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
     <div class="nav__inner container">
@@ -80,6 +79,8 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
+      <!-- Baseplate interactiva (solo en esta parte de arriba) -->
+      <canvas class="plate" id="plate" aria-hidden="true"></canvas>
       <div class="hero__inner container">
         <div class="hero__copy">
           <p class="chip"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Open for commissions</span></p>
@@ -128,7 +129,7 @@
         </div>
       </div>
 
-      <p class="hero__hint" aria-hidden="true"><svg><use href="#i-mouse"/></svg><span data-i18n="hero.hint">Move your mouse and click anywhere on the baseplate</span></p>
+      <p class="hero__hint" aria-hidden="true"><svg><use href="#i-mouse"/></svg><span data-i18n="hero.hint">Move your mouse over the baseplate and click it</span></p>
     </section>
 
     <!-- ============ STATS ============ -->
@@ -202,6 +203,17 @@
           <p class="section__sub" data-i18n="games.sub">Click a game to see its stats and play it on Roblox.</p>
         </div>
         <div class="games" id="gamesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEOS (solo aparece si añades vídeos en script.js) ============ -->
+    <section class="section" id="videos" hidden>
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="videos.title">Videos</h2>
+          <p class="section__sub" data-i18n="videos.sub">Gameplay, trailers and behind the scenes of my games.</p>
+        </div>
+        <div class="videos" id="videosGrid"></div>
       </div>
     </section>
 
@@ -336,6 +348,7 @@
     <div class="modal__body">
       <button class="modal__close" type="button" data-close data-i18n-aria="modal.close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
       <div class="modal__media">
+        <div class="modal__player" id="modalPlayer" hidden></div>
         <img class="modal__shot" id="modalShot" alt="">
         <div class="modal__thumbs" id="modalThumbs"></div>
       </div>
@@ -357,10 +370,10 @@
     </div>
   </dialog>
 
-  <!-- Visor de imágenes para los modelos -->
+  <!-- Visor de imágenes y vídeos -->
   <dialog class="lightbox" id="lightbox">
     <button class="modal__close" type="button" data-close data-i18n-aria="modal.close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-    <img id="lightboxImg" alt="">
+    <div class="lightbox__content" id="lightboxContent"></div>
   </dialog>
 
   <script src="script.js"></script>

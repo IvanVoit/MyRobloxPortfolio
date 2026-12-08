@@ -12,6 +12,7 @@ Portfolio de Ivan (IvanVoit), fundador de IvanVoit Studio: juegos de Roblox, map
 | `data/stats.json` | Datos reales de Roblox. Se actualiza solo |
 | `.github/workflows/web.yml` | Publica la web y actualiza los datos de Roblox cada 3 horas |
 | `Images/` | Tus imágenes |
+| `Videos/` | Tus vídeos cortos (créala al subir el primero) |
 
 ## Activarlo (solo una vez)
 
@@ -38,18 +39,35 @@ GitHub pausa las tareas programadas si un repositorio público pasa 60 días sin
 ## Qué cambias tú (al principio de `script.js`)
 
 - `defaultLanguage`: idioma con el que se abre la web (`'en'` o `'es'`).
+- `backgroundText`: el texto que se mueve en el fondo de la página.
 - `links`: tus enlaces (perfil y servidor de Discord, TikTok, YouTube, Roblox y la comunidad).
 - `games`: los juegos que aparecen en la web, su descripción y su enlace. El nombre se lee solo de Roblox.
   En `extra` van datos que Roblox no publica, como el tiempo medio de juego del Creator Hub: cámbialos a mano cuando quieras.
 - `models`: las imágenes de tus modelos de Blender.
 - Los textos de la web están en `I18N`, en inglés (`en`) y español (`es`).
 
-## Imágenes (carpeta `Images`)
+## Imágenes y vídeos
 
-Todas son opcionales:
+### Dónde subirlos
 
-- `modelo-1.png`, `modelo-2.png`, `modelo-3.png`: modelos de Blender. La sección "Modelos en Blender" solo aparece si existe al menos una.
-- `logo.png` y `avatar.png`: se usan si no se puede cargar la imagen de Roblox.
-- Miniaturas propias para un juego: ponlas en `thumbnails` dentro de `games`, por ejemplo `['Images/arrows-1.png']`.
+En GitHub: **Add file > Upload files** y arrastra los archivos o la carpeta entera.
+
+| Qué | Dónde |
+| --- | --- |
+| Imágenes | Carpeta `Images` |
+| Vídeos cortos (`.mp4`, menos de 25 MB) | Carpeta `Videos`: arrastra la carpeta `Videos` desde tu ordenador y se crea sola |
+| Vídeos largos o de más de 25 MB | Súbelos a YouTube y usa el enlace |
+
+GitHub no deja subir desde la web archivos de más de 25 MB, y los vídeos pesados hacen que la web cargue lento. Por eso los largos, mejor en YouTube.
+
+### Nombres que espera la web
+
+- `Images/modelo-1.png`, `Images/modelo-2.png`, `Images/modelo-3.png`: modelos de Blender. La sección "Blender models" solo aparece si existe al menos una.
+- `Images/logo.png` y `Images/avatar.png`: se usan si no se puede cargar la imagen de Roblox.
+- Capturas propias de un juego: en `games`, por ejemplo `thumbnails: ['Images/geodes-1.png']`.
+- Vídeo de un juego: en `games`, por ejemplo `video: 'Videos/shoot-geodes.mp4'` o un enlace de YouTube. Sale primero en la ventana del juego y, si es un archivo, se reproduce sin sonido al pasar el ratón por la tarjeta.
+- Sección "Videos": en `videos`, por ejemplo
+  `{ src: 'Videos/trailer.mp4', title: { en: 'Trailer', es: 'Tráiler' } }`.
+  La sección solo aparece si hay alguno.
 
 GitHub Pages distingue mayúsculas y minúsculas: `Images/Modelo-1.PNG` no es lo mismo que `Images/modelo-1.png`.

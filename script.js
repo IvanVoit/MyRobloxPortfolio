@@ -17,6 +17,9 @@ const CONFIG = {
   // Día en que empezaste a crear juegos. Los meses de experiencia se cuentan solos.
   startDate: '2026-06-01',
 
+  // Texto que se mueve en el fondo de la página
+  backgroundText: 'IvanVoit Studio',
+
   links: {
     discord: 'https://discord.com/users/596993484490014741', // tu perfil (mensajes)
     discordServer: 'https://discord.gg/qrX8XD2XBx', // servidor de IvanVoit Studio
@@ -38,6 +41,8 @@ const CONFIG = {
   // 'name' solo se usa si no se pueden leer los datos de Roblox.
   // Para usar tus propias capturas: thumbnails: ['Images/geodes-1.png', 'Images/geodes-2.png']
   // 'extra' son datos que Roblox no publica (los sacas del Creator Hub y los cambias a mano).
+  // 'video': un vídeo del juego. Puede ser un archivo de la carpeta Videos
+  //   (p. ej. 'Videos/shoot-geodes.mp4') o un enlace de YouTube. Sale primero en la ventana del juego.
   games: [
     {
       universeId: 10778595938,
@@ -45,6 +50,7 @@ const CONFIG = {
       name: 'Shoot Geodes For Animals',
       link: 'https://www.roblox.com/games/122346808725339/Shoot-Geodes-For-Animals',
       thumbnails: [],
+      video: '',
       badge: { en: 'My flagship game', es: 'Mi juego estrella' },
       description: {
         en: 'Shoot arrows at geodes, crack them open and collect animals that earn cash for you. Spend it on stronger arrows, train your aim and unlock new biomes. It is the game I have put the most work into and the one players like most: on average, people play it for over an hour.',
@@ -65,6 +71,7 @@ const CONFIG = {
       name: 'Vice Studio Tycoon',
       link: 'https://www.roblox.com/games/96725868034088',
       thumbnails: [],
+      video: '',
       badge: null,
       description: {
         en: 'A synthwave tycoon: build your own neon studio, buy upgrades, drive cars, grab random cash drops and rebirth to multiply your earnings. It has auto-save, and more is on the way, like a penthouse and a helipad.',
@@ -81,6 +88,13 @@ const CONFIG = {
     { src: 'Images/modelo-2.png', caption: '' },
     { src: 'Images/modelo-3.png', caption: '' },
   ],
+
+  // Vídeos de la sección "Videos". La sección solo aparece si hay alguno.
+  // src: archivo de la carpeta Videos (.mp4, menos de 25 MB) o enlace de YouTube.
+  // Ejemplos:
+  //   { src: 'Videos/trailer.mp4', title: { en: 'Trailer', es: 'Tráiler' } },
+  //   { src: 'https://www.youtube.com/watch?v=XXXXXXXXXXX', title: { en: 'Devlog 1', es: 'Devlog 1' } },
+  videos: [],
 };
 
 /* Copia de los datos de Roblox del 8/12/2026. Se usa solo si no se puede
@@ -136,7 +150,7 @@ const I18N = {
     'hero.lead': 'I make Roblox games with solid mechanics, animations and models, built so people have fun and keep coming back. Founder of IvanVoit Studio.',
     'hero.ctaGames': 'See my games',
     'hero.ctaServices': 'Commission a map',
-    'hero.hint': 'Move your mouse and click anywhere on the baseplate',
+    'hero.hint': 'Move your mouse over the baseplate and click it',
     'card.followers': 'Followers',
     'card.friends': 'Friends',
     'card.profile': 'View Roblox profile',
@@ -168,6 +182,10 @@ const I18N = {
     'games.visits': '{n} visits',
     'games.liked': '{p}% liked',
     'games.details': 'View details',
+    'videos.title': 'Videos',
+    'videos.sub': 'Gameplay, trailers and behind the scenes of my games.',
+    'games.video': 'Video',
+    'modal.video': 'Play video',
     'models.title': 'Blender models',
     'models.sub': "I'm learning to model. Here are some of the models I've made for my games.",
     'models.open': 'Enlarge image',
@@ -225,7 +243,7 @@ const I18N = {
     'hero.lead': 'Creo juegos de Roblox con buenas mecánicas, animaciones y modelos, pensados para que la gente se lo pase bien y quiera volver. Fundador de IvanVoit Studio.',
     'hero.ctaGames': 'Ver mis juegos',
     'hero.ctaServices': 'Encargar un mapa',
-    'hero.hint': 'Mueve el ratón y haz clic en cualquier parte de la baseplate',
+    'hero.hint': 'Mueve el ratón por la baseplate y haz clic',
     'card.followers': 'Seguidores',
     'card.friends': 'Amigos',
     'card.profile': 'Ver perfil de Roblox',
@@ -257,6 +275,10 @@ const I18N = {
     'games.visits': '{n} visitas',
     'games.liked': '{p} % de likes',
     'games.details': 'Ver detalles',
+    'videos.title': 'Vídeos',
+    'videos.sub': 'Gameplay, tráilers y cómo hago mis juegos.',
+    'games.video': 'Vídeo',
+    'modal.video': 'Ver vídeo',
     'models.title': 'Modelos en Blender',
     'models.sub': 'Estoy aprendiendo a modelar. Estos son algunos de los modelos que he hecho para mis juegos.',
     'models.open': 'Ampliar imagen',
@@ -383,6 +405,7 @@ function gameList() {
       link: cfg.link || `https://www.roblox.com/games/${cfg.placeId || live.placeId}`,
       description: cfg.description?.[lang] || live.description || '',
       extra: cfg.extra || [],
+      video: cfg.video || '',
     };
   });
 }
@@ -402,6 +425,7 @@ function applyLanguage() {
   $('#sinceDate').textContent = fmtDate(CONFIG.startDate, { month: 'long', year: 'numeric' });
   renderStats();
   renderGames();
+  renderVideos();
   renderModels();
   if ($('#gameModal').open && currentGame !== null) fillModal(currentGame);
 }
@@ -520,7 +544,9 @@ function renderGames() {
     card.innerHTML = `
       <span class="game__media">
         <img alt="" loading="lazy">
+        ${game.video && !youtubeId(game.video) ? `<video class="game__preview" src="${escapeHtml(game.video)}" muted loop playsinline preload="none"></video>` : ''}
         ${game.badge ? `<span class="game__badge">${escapeHtml(game.badge[lang] || '')}</span>` : ''}
+        ${game.video ? `<span class="game__video"><svg aria-hidden="true"><use href="#i-play"/></svg>${t('games.video')}</span>` : ''}
       </span>
       <span class="game__body">
         <img class="game__icon" alt="" width="64" height="64" loading="lazy">
@@ -539,6 +565,11 @@ function renderGames() {
     const icon = $('.game__icon', card);
     setImage(icon, [game.icon], () => { icon.style.visibility = 'hidden'; });
     card.addEventListener('click', () => openGame(index));
+    const preview = $('.game__preview', card);
+    if (preview && finePointer && !reduceMotion) {
+      card.addEventListener('pointerenter', () => preview.play().catch(() => {}));
+      card.addEventListener('pointerleave', () => preview.pause());
+    }
     grid.appendChild(card);
   });
 }
@@ -570,22 +601,36 @@ function fillModal(index) {
     : '';
 
   const shot = $('#modalShot');
+  const player = $('#modalPlayer');
   const thumbs = $('#modalThumbs');
   const shots = game.thumbnails.length ? game.thumbnails : [game.icon].filter(Boolean);
+  const media = [...(game.video ? [{ video: game.video }] : []), ...shots.map((src) => ({ src }))];
   const show = (i) => {
-    setImage(shot, [shots[i]]);
-    $('.modal__media').style.setProperty('--shot', shots[i] ? `url("${shots[i]}")` : 'none');
-    shot.alt = t('modal.shot', { n: i + 1, name: game.name });
+    const item = media[i];
+    player.innerHTML = '';
+    if (item.video) {
+      player.appendChild(makePlayer(item.video, { autoplay: false, poster: shots[0] }));
+      player.hidden = false;
+      shot.hidden = true;
+    } else {
+      player.hidden = true;
+      shot.hidden = false;
+      setImage(shot, [item.src]);
+      shot.alt = t('modal.shot', { n: i + 1, name: game.name });
+    }
+    const bg = item.src || videoPoster(item.video) || shots[0];
+    $('.modal__media').style.setProperty('--shot', bg ? `url("${bg}")` : 'none');
     $$('button', thumbs).forEach((b, j) => b.setAttribute('aria-current', String(i === j)));
   };
   thumbs.innerHTML = '';
-  thumbs.hidden = shots.length < 2;
-  shots.forEach((src, i) => {
+  thumbs.hidden = media.length < 2;
+  media.forEach((item, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('aria-label', t('modal.shot', { n: i + 1, name: game.name }));
-    b.innerHTML = '<img alt="">';
-    $('img', b).src = src;
+    b.setAttribute('aria-label', item.video ? t('modal.video') : t('modal.shot', { n: i + 1, name: game.name }));
+    b.innerHTML = `<img alt="">${item.video ? '<svg class="thumb-play" aria-hidden="true"><use href="#i-play"/></svg>' : ''}`;
+    const src = item.src || videoPoster(item.video) || shots[0];
+    if (src) $('img', b).src = src;
     b.addEventListener('click', () => show(i));
     thumbs.appendChild(b);
   });
@@ -596,6 +641,88 @@ function openGame(index) {
   currentGame = index;
   fillModal(index);
   $('#gameModal').showModal();
+}
+
+/* ---------- Vídeos ---------- */
+function youtubeId(url = '') {
+  const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+function videoPoster(src) {
+  const id = youtubeId(src);
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+}
+
+function makePlayer(src, { autoplay = true, poster } = {}) {
+  const id = youtubeId(src);
+  if (id) {
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0${autoplay ? '&autoplay=1' : ''}`;
+    frame.title = 'YouTube';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    return frame;
+  }
+  const video = document.createElement('video');
+  video.src = src;
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  if (poster) video.poster = poster;
+  if (autoplay) video.autoplay = true;
+  return video;
+}
+
+function openLightbox(node) {
+  const content = $('#lightboxContent');
+  content.innerHTML = '';
+  content.appendChild(node);
+  $('#lightbox').showModal();
+}
+
+function renderVideos() {
+  const list = (CONFIG.videos || []).filter((v) => v && v.src);
+  $('#videos').hidden = list.length === 0;
+  const grid = $('#videosGrid');
+  grid.innerHTML = '';
+  list.forEach((item) => {
+    const title = item.title?.[lang] || item.title?.en || '';
+    const poster = item.poster || videoPoster(item.src);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'video-card';
+    btn.dataset.tilt = '6';
+    btn.setAttribute('aria-label', title || t('modal.video'));
+    btn.innerHTML = `
+      <span class="video-card__media">
+        ${poster
+          ? `<img src="${escapeHtml(poster)}" alt="" loading="lazy">`
+          : `<video src="${escapeHtml(item.src)}#t=0.5" muted loop playsinline preload="metadata"></video>`}
+        <span class="video-card__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+      </span>
+      ${title ? `<span class="video-card__title">${escapeHtml(title)}</span>` : ''}`;
+    const preview = $('video', btn);
+    if (preview && finePointer && !reduceMotion) {
+      btn.addEventListener('pointerenter', () => preview.play().catch(() => {}));
+      btn.addEventListener('pointerleave', () => preview.pause());
+    }
+    btn.addEventListener('click', () => openLightbox(makePlayer(item.src, { autoplay: true })));
+    grid.appendChild(btn);
+  });
+}
+
+/* ---------- Fondo de la página: texto que se mueve solo ----------
+   No reacciona al ratón; solo se desliza despacio. */
+function setupDrift() {
+  const layer = $('.drift');
+  if (!layer) return;
+  const word = escapeHtml(CONFIG.backgroundText || 'IvanVoit Studio');
+  const stud = '<svg class="drift__stud" viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="20" ry="9"/><rect x="12" y="24" width="40" height="16"/><ellipse class="drift__top" cx="32" cy="24" rx="20" ry="9"/></svg>';
+  const half = `<span class="drift__item">${word}</span>${stud}`.repeat(3);
+  let rows = '';
+  for (let i = 0; i < 9; i++) rows += `<div class="drift__row"><div class="drift__track">${half}${half}</div></div>`;
+  layer.innerHTML = `<div class="drift__inner">${rows}</div>`;
 }
 
 /* ---------- Modelos de Blender ---------- */
@@ -623,9 +750,10 @@ function renderModels() {
     img.onerror = () => btn.remove();
     img.src = model.src;
     btn.addEventListener('click', () => {
-      $('#lightboxImg').src = model.src;
-      $('#lightboxImg').alt = model.caption || '';
-      $('#lightbox').showModal();
+      const big = document.createElement('img');
+      big.src = model.src;
+      big.alt = model.caption || '';
+      openLightbox(big);
     });
     grid.appendChild(btn);
   });
@@ -638,7 +766,11 @@ function setupDialogs() {
       if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
     });
   });
-  $('#gameModal').addEventListener('close', () => { currentGame = null; });
+  $('#gameModal').addEventListener('close', () => {
+    currentGame = null;
+    $('#modalPlayer').innerHTML = ''; // para el vídeo al cerrar
+  });
+  $('#lightbox').addEventListener('close', () => { $('#lightboxContent').innerHTML = ''; });
 }
 
 /* ---------- Navegación ---------- */
@@ -715,7 +847,6 @@ function measureTitle() {
 function setupPointerEffects() {
   if (reduceMotion || !finePointer) return;
 
-  const glow = $('.cursor-glow');
   const hero = $('.hero');
   const card = $('#avatarCard');
   let mx = -9999;
@@ -724,7 +855,6 @@ function setupPointerEffects() {
 
   const frame = () => {
     queued = false;
-    glow.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
 
     // Letras del título
     const px = mx + window.scrollX;
@@ -743,10 +873,8 @@ function setupPointerEffects() {
     if (e.pointerType !== 'mouse') return;
     mx = e.clientX;
     my = e.clientY;
-    glow.classList.add('is-on');
     if (!queued) { queued = true; requestAnimationFrame(frame); }
   }, { passive: true });
-  document.addEventListener('pointerleave', () => glow.classList.remove('is-on'));
   window.addEventListener('resize', measureTitle);
   document.fonts?.ready.then(measureTitle);
   setTimeout(measureTitle, 1300); // después de la animación de entrada
@@ -809,16 +937,15 @@ function setupPointerEffects() {
   }, { passive: true });
 }
 
-/* ---------- Fondo: baseplate interactiva en toda la página ----------
+/* ---------- Baseplate interactiva (solo en la parte de arriba) ----------
    Un suelo de studs en perspectiva, como la baseplate de Roblox Studio.
-   Los studs se levantan y se iluminan donde está el ratón, al hacer clic
-   sale una onda, y el suelo se desplaza un poco al hacer scroll. */
+   Los studs se levantan y se iluminan donde está el ratón y al hacer clic
+   sale una onda. Sin ratón encima, solo se mueve una ola suave. */
 function setupBaseplate() {
   const canvas = $('#plate');
+  const hero = canvas.parentElement;
   const ctx = canvas.getContext('2d');
   const F = 800; // distancia focal de la "cámara"
-  const SCROLL_SPEED = 0.01; // cuánto avanza el suelo por cada píxel de scroll
-  const RING = 256;
 
   let W = 0;
   let H = 0;
@@ -826,30 +953,25 @@ function setupBaseplate() {
   let camH = 10;
   let zNear = 10;
   let zTop = 60;
-  let cols = 0;
-  let maxHalf = 0;
-  let lifts = new Float32Array(0);
-  let prevMin = null;
-  let prevMax = null;
+  let rows = [];
   let running = false;
-  let camZ = -window.scrollY * SCROLL_SPEED;
-  let lastPing = 0;
+  let inView = true;
   const t0 = performance.now();
   const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
   const ripples = [];
-
   const now = () => (performance.now() - t0) / 1000;
 
-  // Pantalla -> posición en el suelo (z en coordenadas de cámara)
+  // Pantalla -> posición en el suelo
   function toFloor(sx, sy) {
     if (sy <= horizon + 2) return null;
-    const zc = (F * camH) / (sy - horizon);
-    return { u: ((sx - W / 2) * zc) / F, zc };
+    const z = (F * camH) / (sy - horizon);
+    return { u: ((sx - W / 2) * z) / F, z };
   }
 
   function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
+    const rect = hero.getBoundingClientRect();
+    W = rect.width;
+    H = rect.height;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
@@ -859,113 +981,92 @@ function setupBaseplate() {
     const near = small ? 50 : 66; // separación de studs abajo (px)
     const far = small ? 15 : 14; // separación de studs arriba (px)
     camH = H / (near - far);
-    horizon = -camH * far; // horizonte por encima de la pantalla: el suelo la cubre entera
+    horizon = -camH * far; // horizonte por encima: el suelo cubre todo el hero
     zNear = F / near;
     zTop = F / far;
-    maxHalf = Math.ceil(((W / 2) * (zTop + 2)) / F) + 2;
-    cols = maxHalf * 2 + 1;
-    lifts = new Float32Array(RING * cols);
-    prevMin = prevMax = null;
-    if (!running) draw();
-  }
 
-  function ping(time) {
-    // Pequeñas ondas aleatorias para que el fondo siempre tenga algo de vida
-    const f = toFloor(W * (0.1 + Math.random() * 0.8), H * (0.15 + Math.random() * 0.8));
-    if (f) ripples.push({ u: f.u, z: f.zc + camZ, zc: f.zc, t: time, amp: 0.45 });
+    rows = [];
+    for (let z = Math.ceil(zTop + 1); z >= Math.floor(zNear * 0.9); z--) {
+      const scale = F / z;
+      const half = Math.ceil(W / 2 / scale) + 1;
+      rows.push({ z, scale, half, lifts: new Float32Array(half * 2 + 1) });
+    }
+    if (!running) draw();
   }
 
   function draw() {
     const time = now();
-    camZ += (-window.scrollY * SCROLL_SPEED - camZ) * 0.12;
-
-    // Posición del ratón (o del "cursor fantasma" si no hay ratón)
-    let sx;
-    let sy;
-    let strength;
+    let pu = 0;
+    let pz = -999;
+    let radius = 0;
+    let sx = 0;
+    let sy = 0;
     if (pointer.active) {
       pointer.x += (pointer.tx - pointer.x) * 0.2;
       pointer.y += (pointer.ty - pointer.y) * 0.2;
       sx = pointer.x;
       sy = pointer.y;
-      strength = 1;
-    } else {
-      sx = W * (0.5 + 0.36 * Math.sin(time * 0.27));
-      sy = H * (0.56 + 0.3 * Math.sin(time * 0.41 + 1.1));
-      strength = 0.55;
+      const f = toFloor(sx, sy);
+      if (f) {
+        pu = f.u;
+        pz = f.z;
+        radius = ((W < 700 ? 140 : 210) * f.z) / F;
+      }
     }
-    const pf = toFloor(sx, sy);
-    const pu = pf ? pf.u : 0;
-    const pz = pf ? pf.zc + camZ : -999;
-    const radius = pf ? ((W < 700 ? 140 : 210) * pf.zc) / F : 0;
-
-    if (!reduceMotion && time - lastPing > 2.4) { lastPing = time; ping(time); }
     for (let i = ripples.length - 1; i >= 0; i--) if (time - ripples[i].t > 2.4) ripples.splice(i, 1);
 
     ctx.clearRect(0, 0, W, H);
 
     // Luz en el suelo bajo el cursor
-    if (pf) {
-      const gr = radius * 1.5 * (F / pf.zc);
+    if (radius > 0) {
+      const gr = 315;
       const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, gr);
-      glow.addColorStop(0, `rgba(140,108,242,${0.26 * strength})`);
+      glow.addColorStop(0, 'rgba(140,108,242,0.26)');
       glow.addColorStop(1, 'rgba(140,108,242,0)');
       ctx.save();
       ctx.translate(sx, sy);
-      ctx.scale(1, Math.min(1, camH / pf.zc + 0.2));
+      ctx.scale(1, Math.min(1, camH / pz + 0.2));
       ctx.translate(-sx, -sy);
       ctx.fillStyle = glow;
       ctx.fillRect(sx - gr, sy - gr, gr * 2, gr * 2);
       ctx.restore();
     }
 
-    const rMin = Math.ceil(zNear * 0.9 + camZ);
-    const rMax = Math.floor(zTop + 1 + camZ);
     const span = zTop - zNear;
     const lit = [];
-
-    for (let r = rMax; r >= rMin; r--) {
-      // Filas que acaban de entrar en pantalla empiezan sin levantar
-      if (prevMin === null || r < prevMin || r > prevMax) {
-        lifts.fill(0, ((r % RING) + RING) % RING * cols, (((r % RING) + RING) % RING + 1) * cols);
-      }
-      const zc = r - camZ;
-      if (zc < 1) continue;
-      const scale = F / zc;
+    for (const row of rows) {
+      const { z, scale, half, lifts } = row;
       const y = horizon + camH * scale;
       const rx = 0.3 * scale;
-      const ry = rx * Math.min(0.75, camH / zc + 0.08);
-      const half = Math.min(maxHalf, Math.ceil(W / 2 / scale) + 1);
-      const slot = (((r % RING) + RING) % RING) * cols + maxHalf;
-      const fog = Math.min(1, Math.max(0, (zc - zNear) / span));
+      const ry = rx * Math.min(0.75, camH / z + 0.08);
+      const fog = Math.min(1, Math.max(0, (z - zNear) / span));
+      const withSides = scale > 22; // los studs lejanos son tan pequeños que basta con la parte de arriba
       const sides = new Path2D();
       const tops = new Path2D();
-      const withSides = scale > 22; // los studs lejanos son tan pequeños que basta con la parte de arriba
 
       for (let u = -half; u <= half; u++) {
-        let target = 0;
-        if (strength > 0 && radius > 0) {
+        let target = 0.09 * (0.5 + 0.5 * Math.sin(u * 0.45 + z * 0.32 - time * 1.4));
+        if (radius > 0) {
           const du = u - pu;
-          const dz = r - pz;
+          const dz = z - pz;
           if (Math.abs(du) < radius && Math.abs(dz) < radius) {
             const d = Math.sqrt(du * du + dz * dz);
             if (d < radius) {
               const k = 1 - d / radius;
-              target = k * k * (3 - 2 * k) * strength;
+              target += k * k * (3 - 2 * k);
             }
           }
         }
-        target += 0.09 * (0.5 + 0.5 * Math.sin(u * 0.45 + r * 0.32 - time * 1.4));
         for (const rp of ripples) {
           const age = time - rp.t;
           const du = u - rp.u;
-          const dz = r - rp.z;
+          const dz = z - rp.z;
           const rd = Math.sqrt(du * du + dz * dz);
-          const unit = rp.zc / F; // 1 px en pantalla, en unidades del suelo
+          const unit = rp.z / F; // 1 px en pantalla, en unidades del suelo
           const k = 1 - Math.abs(rd - age * 520 * unit) / (80 * unit);
-          if (k > 0) target += k * (1 - age / 2.4) * rp.amp;
+          if (k > 0) target += k * (1 - age / 2.4);
         }
-        const i = slot + u;
+        const i = u + half;
         const lift = (lifts[i] += (Math.min(target, 1.2) - lifts[i]) * 0.16);
 
         const x = W / 2 + u * scale;
@@ -1033,8 +1134,6 @@ function setupBaseplate() {
       }
       lit.length = 0;
     }
-    prevMin = rMin;
-    prevMax = rMax;
   }
 
   function loop() {
@@ -1053,57 +1152,54 @@ function setupBaseplate() {
     }
   }
 
-  window.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    if (!pointer.active) { pointer.x = e.clientX; pointer.y = e.clientY; }
-    pointer.tx = e.clientX;
-    pointer.ty = e.clientY;
-    pointer.active = true;
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => { pointer.active = false; });
-  window.addEventListener('blur', () => { pointer.active = false; });
-
-  // Clic (o toque) en cualquier parte que no sea un botón o enlace: onda
-  document.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('a, button, dialog, input, textarea, select, label')) return;
-    const f = toFloor(e.clientX, e.clientY);
-    if (f) ripples.push({ u: f.u, z: f.zc + camZ, zc: f.zc, t: now(), amp: 1 });
-  });
-
-  // El fondo pierde un poco de fuerza al bajar, para que el texto se lea bien
-  const fade = () => {
-    const p = Math.min(1, window.scrollY / (window.innerHeight * 0.9));
-    canvas.style.opacity = (1 - 0.38 * p).toFixed(3);
-    if (reduceMotion) draw();
+  const local = (e) => {
+    const r = hero.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
-  window.addEventListener('scroll', fade, { passive: true });
-  fade();
 
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      // En móvil la barra del navegador cambia la altura al hacer scroll: solo se recalcula si cambia mucho
-      if (!finePointer && Math.abs(window.innerWidth - W) < 2 && Math.abs(window.innerHeight - H) < 140) return;
-      resize();
-    }, 150);
+  hero.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const p = local(e);
+    if (!pointer.active) { pointer.x = p.x; pointer.y = p.y; }
+    pointer.tx = p.x;
+    pointer.ty = p.y;
+    pointer.active = true;
   });
-  document.addEventListener('visibilitychange', () => setRunning(!document.hidden));
+  hero.addEventListener('pointerleave', () => { pointer.active = false; });
+
+  // Clic (o toque) en la baseplate, fuera de botones y enlaces: onda
+  hero.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a, button, .avatar-card')) return;
+    const p = local(e);
+    const f = toFloor(p.x, p.y);
+    if (f) ripples.push({ u: f.u, z: f.z, t: now() });
+  });
+
+  // Recalcula cuando cambia el tamaño del hero
+  let resizeTimer;
+  const onResize = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(hero);
+  else window.addEventListener('resize', onResize);
+
+  // Solo se dibuja mientras la parte de arriba está a la vista
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      setRunning(inView && !document.hidden);
+    }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', () => setRunning(inView && !document.hidden));
 
   resize();
-  if (!reduceMotion) {
-    // Onda de bienvenida al cargar, desde los pies del avatar
-    setTimeout(() => {
-      const card = $('#avatarCard').getBoundingClientRect();
-      const f = toFloor(card.left + card.width / 2, Math.min(card.bottom, H - 40)) || toFloor(W / 2, H * 0.7);
-      if (f) ripples.push({ u: f.u, z: f.zc + camZ, zc: f.zc, t: now(), amp: 1 });
-    }, 450);
-    setRunning(true);
-  }
+  setRunning(true);
 }
 
 /* ---------- Inicio ---------- */
 $('#year').textContent = new Date().getFullYear();
+setupDrift();
 applyLinks();
 applyImages();
 setupDialogs();
