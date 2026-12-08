@@ -1,0 +1,64 @@
+{
+  "updatedAt": "2026-12-08T16:40:00.000Z",
+  "user": {
+    "id": 3092750017,
+    "name": "tw_ivanvoit",
+    "displayName": "IvanVoit",
+    "created": "2021-11-26T13:05:30.847Z",
+    "followers": 15,
+    "friends": 110,
+    "avatar": "https://tr.rbxcdn.com/30DAY-Avatar-6A9440EE85BCA91FA9DE8784C3F37494-Png/720/720/Avatar/Png/noFilter"
+  },
+  "group": {
+    "id": 390316852,
+    "name": "IvanVoit Studio",
+    "members": 22,
+    "icon": "https://tr.rbxcdn.com/180DAY-e2a745f9982c985408a2a666664eaf6a/420/420/Image/Png/noFilter"
+  },
+  "totals": {
+    "games": 2,
+    "visits": 427
+  },
+  "games": [
+    {
+      "universeId": 10778595938,
+      "placeId": 122346808725339,
+      "name": "[🎄] Shoot Arrows For Pets",
+      "description": "",
+      "genre": "Incremental Simulator",
+      "visits": 400,
+      "playing": 0,
+      "favorites": 4,
+      "maxPlayers": 4,
+      "upVotes": 5,
+      "downVotes": 1,
+      "created": "2026-11-23T02:14:51.129Z",
+      "updated": "2026-12-06T22:32:30.540Z",
+      "icon": "https://tr.rbxcdn.com/180DAY-d1181d21c00c540b34a6a089296c0a83/512/512/Image/Png/noFilter",
+      "thumbnails": [
+        "https://tr.rbxcdn.com/180DAY-5599042d836d1f90c136af7a0a85e63f/768/432/Image/Png/noFilter",
+        "https://tr.rbxcdn.com/180DAY-5e7de018177361231ad098061bec9bf6/768/432/Image/Png/noFilter",
+        "https://tr.rbxcdn.com/180DAY-25bbf178329fa32cd351da3c8b8bca1f/768/432/Image/Png/noFilter"
+      ]
+    },
+    {
+      "universeId": 10777723974,
+      "placeId": 96725868034088,
+      "name": "Vice Studio Tycoon",
+      "description": "",
+      "genre": "Tycoon",
+      "visits": 27,
+      "playing": 0,
+      "favorites": 1,
+      "maxPlayers": 6,
+      "upVotes": 2,
+      "downVotes": 0,
+      "created": "2026-11-19T00:28:55.993Z",
+      "updated": "2026-12-04T00:22:58.500Z",
+      "icon": "https://tr.rbxcdn.com/180DAY-3105a2cb53f99d4c278b377ea0bb1410/512/512/Image/Png/noFilter",
+      "thumbnails": [
+        "https://tr.rbxcdn.com/180DAY-8c53e5ca69471a659cada21c77c2c631/768/432/Image/Png/noFilter"
+      ]
+    }
+  ]
+}
