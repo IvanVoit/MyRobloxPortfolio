@@ -51,6 +51,8 @@ const CONFIG = {
       link: 'https://www.roblox.com/games/122346808725339/Shoot-Geodes-For-Animals',
       thumbnails: [],
       video: 'https://www.youtube.com/watch?v=tqze0q1lHq8',
+      // Cambia capturas concretas de Roblox por imágenes tuyas: { posición: 'archivo' } (0 = la primera)
+      replaceThumbnails: { 2: 'Images/shoot-geodes-lion.jpg' },
       badge: { en: 'My flagship game', es: 'Mi juego estrella' },
       description: {
         en: 'Shoot arrows at geodes, crack them open and collect animals that earn cash for you. Spend it on stronger arrows, train your aim and unlock new biomes. It is the game I have put the most work into and the one players like most: on average, people play it for over an hour.',
@@ -395,7 +397,8 @@ function escapeHtml(text) {
 function gameList() {
   return CONFIG.games.map((cfg) => {
     const live = (stats.games || []).find((g) => g.universeId === cfg.universeId) || {};
-    const shots = cfg.thumbnails && cfg.thumbnails.length ? cfg.thumbnails : live.thumbnails || [];
+    const shots = [...(cfg.thumbnails && cfg.thumbnails.length ? cfg.thumbnails : live.thumbnails || [])];
+    Object.entries(cfg.replaceThumbnails || {}).forEach(([i, src]) => { shots[Math.min(Number(i), shots.length)] = src; });
     return {
       ...live,
       ...cfg,
