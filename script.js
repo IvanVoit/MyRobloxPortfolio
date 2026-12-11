@@ -50,7 +50,7 @@ const CONFIG = {
       name: 'Shoot Geodes For Animals',
       link: 'https://www.roblox.com/games/122346808725339/Shoot-Geodes-For-Animals',
       thumbnails: [],
-      video: '',
+      video: 'https://www.youtube.com/watch?v=tqze0q1lHq8',
       badge: { en: 'My flagship game', es: 'Mi juego estrella' },
       description: {
         en: 'Shoot arrows at geodes, crack them open and collect animals that earn cash for you. Spend it on stronger arrows, train your aim and unlock new biomes. It is the game I have put the most work into and the one players like most: on average, people play it for over an hour.',
@@ -97,10 +97,10 @@ const CONFIG = {
   videos: [],
 };
 
-/* Copia de los datos de Roblox del 8/12/2026. Se usa solo si no se puede
+/* Copia de los datos de Roblox del 11/12/2026. Se usa solo si no se puede
    leer data/stats.json (por ejemplo, al abrir index.html con doble clic). */
 const FALLBACK_STATS = {
-  updatedAt: '2026-12-08T17:15:00.000Z',
+  updatedAt: '2026-12-11T00:05:00.000Z',
   user: {
     displayName: 'IvanVoit',
     followers: 15,
@@ -111,12 +111,12 @@ const FALLBACK_STATS = {
     members: 22,
     icon: 'https://tr.rbxcdn.com/180DAY-e2a745f9982c985408a2a666664eaf6a/420/420/Image/Png/noFilter',
   },
-  totals: { games: 2, visits: 428 },
+  totals: { games: 2, visits: 522 },
   games: [
     {
-      universeId: 10778595938, name: '[🎄] Shoot Geodes For Animals', genre: 'Incremental Simulator', visits: 401,
-      favorites: 4, maxPlayers: 4, upVotes: 5, downVotes: 1,
-      created: '2026-11-23T02:14:51.129Z', updated: '2026-12-06T22:32:30.540Z',
+      universeId: 10778595938, name: '[🎄] Shoot Geodes For Animals', genre: 'Incremental Simulator', visits: 495,
+      favorites: 4, maxPlayers: 5, upVotes: 5, downVotes: 2,
+      created: '2026-11-23T02:14:51.129Z', updated: '2026-12-10T14:11:44.175Z',
       icon: 'https://tr.rbxcdn.com/180DAY-d1181d21c00c540b34a6a089296c0a83/512/512/Image/Png/noFilter',
       thumbnails: [
         'https://tr.rbxcdn.com/180DAY-5599042d836d1f90c136af7a0a85e63f/768/432/Image/Png/noFilter',
@@ -127,7 +127,7 @@ const FALLBACK_STATS = {
     {
       universeId: 10777723974, name: 'Vice Studio Tycoon', genre: 'Tycoon', visits: 27,
       favorites: 1, maxPlayers: 6, upVotes: 2, downVotes: 0,
-      created: '2026-11-19T00:28:55.993Z', updated: '2026-12-04T00:22:58.500Z',
+      created: '2026-11-19T00:28:55.993Z', updated: '2026-12-08T21:58:55.171Z',
       icon: 'https://tr.rbxcdn.com/180DAY-3105a2cb53f99d4c278b377ea0bb1410/512/512/Image/Png/noFilter',
       thumbnails: ['https://tr.rbxcdn.com/180DAY-8c53e5ca69471a659cada21c77c2c631/768/432/Image/Png/noFilter'],
     },

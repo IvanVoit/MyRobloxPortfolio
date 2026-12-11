@@ -1,0 +1,201 @@
+# Publica la web en GitHub Pages y, antes de publicarla, descarga
+# los datos reales de Roblox (visitas, juegos, miembros, avatar...).
+#
+# Se ejecuta:
+#   - cada vez que subes cambios a la rama main
+#   - cada 3 horas, para que los números se actualicen solos
+#   - cuando quieras, desde la pestaña Actions (botón "Run workflow")
+#
+# Requisito: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+
+name: Publicar web con datos de Roblox
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v5
+
+      - name: Leer datos de Roblox
+        run: |
+          cat > /tmp/update-stats.mjs <<'SCRIPT'
+          // Descarga los datos públicos de Roblox y los guarda en data/stats.json.
+          // Lo ejecuta GitHub Actions cada pocas horas; la web lee ese archivo.
+          import { readFile, writeFile, mkdir } from 'node:fs/promises';
+
+          const USER_ID = 3092750017;        // tw_ivanvoit
+          const GROUP_ID = 390316852;        // IvanVoit Studio
+          const IGNORE_GAMES = [9282048474]; // universeId de juegos que no quieres contar ni mostrar
+          const OUT = 'data/stats.json';
+
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+          async function get(url, tries = 3) {
+            let lastError;
+            for (let i = 0; i < tries; i++) {
+              try {
+                const res = await fetch(url, { headers: { accept: 'application/json' } });
+                if (res.ok) return await res.json();
+                lastError = new Error(`HTTP ${res.status}`);
+                if (res.status !== 429 && res.status < 500) break;
+              } catch (e) {
+                lastError = e;
+              }
+              await sleep(2000 * (i + 1));
+            }
+            throw lastError;
+          }
+
+          async function safe(label, fn) {
+            try {
+              return await fn();
+            } catch (e) {
+              console.warn(`No se pudo leer ${label}: ${e.message}`);
+              return undefined;
+            }
+          }
+
+          async function listGames(base) {
+            const out = [];
+            let cursor = '';
+            do {
+              const d = await get(`${base}&limit=50${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
+              out.push(...(d.data || []));
+              cursor = d.nextPageCursor;
+            } while (cursor);
+            return out;
+          }
+
+          const firstImage = (d) => {
+            const item = d?.data?.[0];
+            return item && item.state === 'Completed' ? item.imageUrl : undefined;
+          };
+
+          const prev = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
+
+          const [user, followers, friends, avatar, group, groupIcon, groupGames, userGames] = await Promise.all([
+            safe('el usuario', () => get(`https://users.roblox.com/v1/users/${USER_ID}`)),
+            safe('los seguidores', () => get(`https://friends.roblox.com/v1/users/${USER_ID}/followers/count`)),
+            safe('los amigos', () => get(`https://friends.roblox.com/v1/users/${USER_ID}/friends/count`)),
+            safe('el avatar', () => get(`https://thumbnails.roblox.com/v1/users/avatar?userIds=${USER_ID}&size=720x720&format=Png&isCircular=false`)),
+            safe('la comunidad', () => get(`https://groups.roblox.com/v1/groups/${GROUP_ID}`)),
+            safe('el icono de la comunidad', () => get(`https://thumbnails.roblox.com/v1/groups/icons?groupIds=${GROUP_ID}&size=420x420&format=Png`)),
+            safe('los juegos de la comunidad', () => listGames(`https://games.roblox.com/v2/groups/${GROUP_ID}/gamesV2?accessFilter=Public`)),
+            safe('los juegos del perfil', () => listGames(`https://games.roblox.com/v2/users/${USER_ID}/games?accessFilter=Public`)),
+          ]);
+
+          let games = prev.games || [];
+          if (groupGames || userGames) {
+            const ids = [...new Set([...(groupGames || []), ...(userGames || [])].map((g) => g.id))].filter(
+              (id) => !IGNORE_GAMES.includes(id)
+            );
+            if (ids.length === 0) {
+              games = [];
+            } else {
+              const list = ids.join(',');
+              const [details, votes, thumbs, icons] = await Promise.all([
+                safe('los detalles de los juegos', () => get(`https://games.roblox.com/v1/games?universeIds=${list}`)),
+                safe('los votos', () => get(`https://games.roblox.com/v1/games/votes?universeIds=${list}`)),
+                safe('las miniaturas', () =>
+                  get(`https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${list}&countPerUniverse=6&size=768x432&format=Png`)
+                ),
+                safe('los iconos', () => get(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${list}&size=512x512&format=Png`)),
+              ]);
+              if (details?.data) {
+                const old = Object.fromEntries((prev.games || []).map((g) => [g.universeId, g]));
+                games = details.data
+                  .filter((g) => ids.includes(g.id))
+                  .map((g) => {
+                    const v = votes?.data?.find((x) => x.id === g.id);
+                    const t = thumbs?.data?.find((x) => x.universeId === g.id);
+                    const ic = icons?.data?.find((x) => x.targetId === g.id);
+                    const before = old[g.id] || {};
+                    const shots = (t?.thumbnails || []).filter((x) => x.state === 'Completed').map((x) => x.imageUrl);
+                    return {
+                      universeId: g.id,
+                      placeId: g.rootPlaceId,
+                      name: g.name,
+                      description: g.description || '',
+                      genre: g.genre_l2 || g.genre_l1 || '',
+                      visits: g.visits ?? 0,
+                      playing: g.playing ?? 0,
+                      favorites: g.favoritedCount ?? 0,
+                      maxPlayers: g.maxPlayers ?? null,
+                      upVotes: v?.upVotes ?? before.upVotes ?? 0,
+                      downVotes: v?.downVotes ?? before.downVotes ?? 0,
+                      created: g.created,
+                      updated: g.updated,
+                      icon: (ic?.state === 'Completed' ? ic.imageUrl : undefined) ?? before.icon ?? null,
+                      thumbnails: shots.length ? shots : before.thumbnails || [],
+                    };
+                  })
+                  .sort((a, b) => b.visits - a.visits);
+              }
+            }
+          }
+
+          games = games.filter((g) => !IGNORE_GAMES.includes(g.universeId));
+
+          const data = {
+            updatedAt: new Date().toISOString(),
+            user: {
+              id: USER_ID,
+              name: user?.name ?? prev.user?.name ?? 'tw_ivanvoit',
+              displayName: user?.displayName ?? prev.user?.displayName ?? 'IvanVoit',
+              created: user?.created ?? prev.user?.created ?? null,
+              followers: followers?.count ?? prev.user?.followers ?? 0,
+              friends: friends?.count ?? prev.user?.friends ?? 0,
+              avatar: firstImage(avatar) ?? prev.user?.avatar ?? null,
+            },
+            group: {
+              id: GROUP_ID,
+              name: group?.name ?? prev.group?.name ?? 'IvanVoit Studio',
+              members: group?.memberCount ?? prev.group?.members ?? 0,
+              icon: firstImage(groupIcon) ?? prev.group?.icon ?? null,
+            },
+            totals: {
+              games: games.length,
+              visits: games.reduce((sum, g) => sum + (g.visits || 0), 0),
+            },
+            games,
+          };
+
+          await mkdir('data', { recursive: true });
+          await writeFile(OUT, JSON.stringify(data, null, 2) + '\n');
+          console.log(
+            `Listo: ${data.totals.games} juegos, ${data.totals.visits} visitas, ${data.group.members} miembros, ${data.user.followers} seguidores.`
+          );
+          SCRIPT
+          node /tmp/update-stats.mjs
+
+      - name: Preparar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir la web
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
